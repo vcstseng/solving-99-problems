@@ -1,0 +1,232 @@
+{
+  "source": {
+    "file": "99_Problems.xlsx",
+    "sheet": "01_Problem_Register",
+    "columns": {
+      "id": "A",
+      "name": "B",
+      "code": "Q"
+    },
+    "sha256": "b71851c6b9677dca00fe7335ab555d804487209d9675585ee5f39b5e58fe2e99"
+  },
+  "categories": {
+    "S": {
+      "name": "銷售",
+      "color": "#ae3738",
+      "foreground": "#ffffff",
+      "ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ]
+    },
+    "M": {
+      "name": "行銷",
+      "color": "#305bd4",
+      "foreground": "#ffffff",
+      "ids": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ]
+    },
+    "F": {
+      "name": "財務",
+      "color": "#268252",
+      "foreground": "#ffffff",
+      "ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08"
+      ]
+    },
+    "H": {
+      "name": "人資",
+      "color": "#76549e",
+      "foreground": "#ffffff",
+      "ids": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07"
+      ]
+    },
+    "P": {
+      "name": "採購",
+      "color": "#e5a10c",
+      "foreground": "#201e1a",
+      "ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ]
+    },
+    "O": {
+      "name": "營運",
+      "color": "#9f500b",
+      "foreground": "#ffffff",
+      "ids": [
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O05"
+      ]
+    },
+    "CS": {
+      "name": "客服",
+      "color": "#087f7a",
+      "foreground": "#ffffff",
+      "ids": [
+        "CS01",
+        "CS02",
+        "CS03",
+        "CS04",
+        "CS05",
+        "CS06",
+        "CS07"
+      ]
+    },
+    "SC": {
+      "name": "供應鏈",
+      "color": "#487b94",
+      "foreground": "#ffffff",
+      "ids": [
+        "SC01",
+        "SC02",
+        "SC03",
+        "SC04"
+      ]
+    },
+    "L": {
+      "name": "法務／合規",
+      "color": "#c12b72",
+      "foreground": "#ffffff",
+      "ids": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L05",
+        "L06"
+      ]
+    },
+    "MG": {
+      "name": "管理",
+      "color": "#747334",
+      "foreground": "#ffffff",
+      "ids": [
+        "MG01",
+        "MG02",
+        "MG03",
+        "MG04"
+      ]
+    },
+    "SEC": {
+      "name": "安全",
+      "color": "#815348",
+      "foreground": "#ffffff",
+      "ids": [
+        "SEC01",
+        "SEC02",
+        "SEC03",
+        "SEC04",
+        "SEC05",
+        "SEC06",
+        "SEC07"
+      ]
+    },
+    "GOV": {
+      "name": "治理與控制",
+      "color": "#715777",
+      "foreground": "#ffffff",
+      "ids": [
+        "GOV01",
+        "GOV02",
+        "GOV03",
+        "GOV04",
+        "GOV05",
+        "GOV08"
+      ]
+    },
+    "VER": {
+      "name": "可靠性與驗證",
+      "color": "#3d6879",
+      "foreground": "#ffffff",
+      "ids": [
+        "VER01",
+        "VER02",
+        "VER03",
+        "VER04",
+        "VER05",
+        "VER06",
+        "VER07"
+      ]
+    },
+    "DEV": {
+      "name": "AI 原生開發",
+      "color": "#5d498c",
+      "foreground": "#ffffff",
+      "ids": [
+        "DEV01",
+        "DEV02",
+        "DEV03",
+        "DEV04",
+        "DEV05",
+        "DEV06",
+        "DEV07",
+        "DEV08"
+      ]
+    },
+    "COL": {
+      "name": "人機協作",
+      "color": "#655c40",
+      "foreground": "#ffffff",
+      "ids": [
+        "COL01",
+        "COL02",
+        "COL03"
+      ]
+    },
+    "AIM": {
+      "name": "企業 AI 管理",
+      "color": "#16645a",
+      "foreground": "#ffffff",
+      "ids": [
+        "AIM01",
+        "AIM02",
+        "AIM03",
+        "AIM04",
+        "AIM05",
+        "AIM06",
+        "AIM07"
+      ]
+    },
+    "E": {
+      "name": "系統性後果",
+      "color": "#4e6460",
+      "foreground": "#ffffff",
+      "ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    }
+  }
+}

@@ -34,5 +34,45 @@
   "AIM01": {
     "file": "AIM01_L2.md",
     "sha256": "ef3b18014f2981404bfbe4ed7ff5fa7df460e51609e911a52bcc7afd8a1dcf84"
+  },
+  "AIM02": {
+    "file": "AIM02_L2.md",
+    "sha256": "3708896175be361a5b9dd56f098c588e8b27f4cc3fa22e9ca546740b8e156789"
+  },
+  "AIM03": {
+    "file": "AIM03_L2.md",
+    "sha256": "95a5beedc12ebe067c02326d4316f4a497013b0f9977b08e91b0232fa26d4372"
+  },
+  "AIM04": {
+    "file": "AIM04_L2.md",
+    "sha256": "ec424b50dcd568342af0d31e9ae39d588f7808a3c8eeb5097ce400272fccb871"
+  },
+  "AIM05": {
+    "file": "AIM05_L2.md",
+    "sha256": "2499ee559d2a9324e545dd6cf971f2e170009038aa6a1d53af6ad11b47a46fd6"
+  },
+  "AIM06": {
+    "file": "AIM06_L2.md",
+    "sha256": "36e508b2e420bebbfdc529a6ab3ed60634b6d54d5b362048b711090cf55d9f26"
+  },
+  "AIM07": {
+    "file": "AIM07_L2.md",
+    "sha256": "a84d68fe9acaa93616b4ff893b335d0ad3dedbdb43cfc8fac5de0301c6a2c1ac"
+  },
+  "COL01": {
+    "file": "COL01_L2.md",
+    "sha256": "deff02b698fe4886e0987e06040bdb8f37f1ad0c4e74e8e0187559ca4b1917e7"
+  },
+  "COL02": {
+    "file": "COL02_L2.md",
+    "sha256": "f941343bd7aad6cc0367399b9c6838743359420f925d4204b719d4fa78c48946"
+  },
+  "COL03": {
+    "file": "COL03_L2.md",
+    "sha256": "8cea0e13735ed3b82994532688eb87c424cbb8b1d16d50edbfe4df7121349d50"
+  },
+  "GOV01": {
+    "file": "GOV01_L2.md",
+    "sha256": "24bbbcc6f8b3dc7bc3a22d0ab23b80f14cb13e4b7e47118eaa0dba020ae0baff"
   }
 }

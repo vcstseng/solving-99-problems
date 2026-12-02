@@ -34,8 +34,56 @@
   "AIM01": {
     "file": "AIM01_L2.md",
     "enabled": true,
-    "catalogue": false,
-    "color": "#747334",
-    "foreground": "#ffffff"
+    "catalogue": false
+  },
+  "AIM02": {
+    "file": "AIM02_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "AIM03": {
+    "file": "AIM03_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "AIM04": {
+    "file": "AIM04_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "AIM05": {
+    "file": "AIM05_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "AIM06": {
+    "file": "AIM06_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "AIM07": {
+    "file": "AIM07_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "COL01": {
+    "file": "COL01_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "COL02": {
+    "file": "COL02_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "COL03": {
+    "file": "COL03_L2.md",
+    "enabled": true,
+    "catalogue": false
+  },
+  "GOV01": {
+    "file": "GOV01_L2.md",
+    "enabled": true,
+    "catalogue": false
   }
 }

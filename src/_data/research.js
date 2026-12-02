@@ -20,12 +20,13 @@ export default function () {
   const detailRegistry = JSON.parse(read("./l2Registry.json"));
   const problems = definitions.map(p => {
     const actual = metadata[p.id];
-    const l2 = detailRegistry[p.id]?.enabled ? parseL2(read(`../content/l2/${detailRegistry[p.id].file}`), p.id) : null;
+    const publishedInCatalogue = detailRegistry[p.id]?.enabled && detailRegistry[p.id].catalogue !== false;
+    const l2 = publishedInCatalogue ? parseL2(read(`../content/l2/${detailRegistry[p.id].file}`), p.id) : null;
     const article = p.completed ? read(`../content/articles/problem_${p.id}.md`) : "";
     const articleTitle = article ? article.replace(/^\uFEFF/, "").split(/\r?\n/)[0].replace(/^#\s+/, "") : "";
     const title = l2?.title || articleTitle || p.originalName;
     return { ...p, title, articleTitle, preview: actual?.preview || p.businessProblem,
-      detailUrl: detailRegistry[p.id]?.enabled ? `/problems/${p.id.toLowerCase()}/` : null,
+      detailUrl: publishedInCatalogue ? `/problems/${p.id.toLowerCase()}/` : null,
       technologies: actual?.technologies || [], tools: actual?.tools || [],
       color: palettes[p.domain][0], foreground: palettes[p.domain][1],
       status: p.completed ? "已完成探索" : "尚待探索" };

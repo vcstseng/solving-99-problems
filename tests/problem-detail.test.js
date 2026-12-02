@@ -6,6 +6,7 @@ import cases from "../src/_data/l2Cases.js";
 import research from "../src/_data/research.js";
 import registry from "../src/_data/l2Registry.json" with { type: "json" };
 import provenance from "../src/_data/l2Provenance.json" with { type: "json" };
+import categoryData from '../src/_data/l2Categories.json' with { type: 'json' };
 import { markdown, parseL2 } from "../src/_lib/l2.js";
 
 const data = cases();
@@ -48,6 +49,45 @@ test("AIM01 uses the shared renderer without changing the homepage or upgrading 
   assert.equal((html.match(/class="unpublished-reference"/g) || []).length, 4);
   assert.doesNotMatch(html, /href="\.\.\/cases\//);
   for (const label of ['Research Deep Dive', 'Solution Overview', 'Security &amp; Governance Review', 'Closure']) assert.ok(html.includes(label));
+});
+
+test('current categories cover 99 explicit IDs with distinct accessible colours', () => {
+  const categories = Object.values(categoryData.categories);
+  const ids = categories.flatMap(c => c.ids);
+  assert.equal(categories.length, 17);
+  assert.equal(ids.length, 99);
+  assert.equal(new Set(ids).size, 99);
+  assert.equal(new Set(categories.map(c => c.color)).size, categories.length);
+  const luminance = hex => {
+    const rgb = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255)
+      .map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+    return rgb.reduce((sum,v,i) => sum+v*[.2126,.7152,.0722][i],0);
+  };
+  for (const category of categories) {
+    const [dark,light] = [luminance(category.color),luminance(category.foreground)].sort((a,b)=>a-b);
+    assert.ok((light+.05)/(dark+.05) >= 4.5, category.name);
+  }
+  for (const entry of data) {
+    const category = categories.find(c => c.ids.includes(entry.id));
+    assert.equal(entry.website.color,category.color);
+    assert.equal(entry.website.category,category.name);
+  }
+  assert.notEqual(categoryData.categories.AIM.color,categoryData.categories.MG.color);
+});
+
+test('ten additional L2 cases retain source states without leaking into the old L1 catalogue', () => {
+  const ids = ['AIM02','AIM03','AIM04','AIM05','AIM06','AIM07','COL01','COL02','COL03','GOV01'];
+  assert.equal(data.length,19);
+  for (const id of ids) {
+    const entry = data.find(d => d.id === id);
+    assert.ok(entry,id);
+    assert.equal(entry.url,`/problems/${id.toLowerCase()}/`);
+    assert.equal(entry.website.status,entry.fields['探索狀態']);
+    assert.equal(entry.humanAcceptance,'pending');
+  }
+  const oldGov = research().problems.find(p => p.id === 'GOV01');
+  assert.equal(oldGov.detailUrl,null);
+  assert.equal(oldGov.completed,false);
 });
 
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {
