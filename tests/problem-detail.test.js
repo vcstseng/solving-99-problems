@@ -13,22 +13,23 @@ const data = cases();
 const sourceFor = entry => fs.readFileSync(new URL(`../src/content/l2/${entry.sourceFile}`, import.meta.url), "utf8");
 const visible = html => html.replace(/<[^>]*>/g, "").replace(/\s+/g, "");
 
-test("catalogue cases retain their L2 routes and display fields independently of the new pilot", () => {
+test("original eight catalogue entries retain routes while L2 displays current source states", () => {
   const catalogueCases = data.filter(d => registry[d.id].catalogue !== false);
   assert.deepEqual(catalogueCases.map(d => d.id).sort(), ["CS02", "CS07", "DEV04", "L06", "P02", "S01", "VER02", "VER06"]);
-  assert.equal(registry.VER02.file, "VER2_L2.md");
-  assert.equal(registry.VER06.file, "VER6_L2.md");
+  assert.equal(registry.VER02.file, "VER02_L2.md");
+  assert.equal(registry.VER06.file, "VER06_L2.md");
   assert.deepEqual(research().problems.filter(p => p.detailUrl).map(p => p.id).sort(), catalogueCases.map(d => d.id).sort());
   assert.equal(data[0].fields["問題分類"], "客戶服務");
   assert.equal(data[0].website.category, "客服");
   assert.equal(data[0].fields["探索狀態"], "已完成");
-  assert.equal(data[0].website.status, "已完成探索");
+  assert.equal(data[0].website.status, "已完成");
   assert.equal(data[0].humanAcceptance, "pending");
   assert.equal(data[1].humanAcceptance, "pending");
   for (const entry of catalogueCases) {
     const home = research().problems.find(p => p.id === entry.id);
     assert.equal(entry.title, home.title);
-    assert.equal(entry.website.status, home.status);
+    assert.equal(entry.website.status, entry.fields['探索狀態']);
+    assert.equal(home.status, '已完成探索');
   }
   assert.match(data[1].fields["探索狀態"], /AI 方案未達預設目標/);
   assert.match(data[1].fields["探索狀態"], /最終人工驗收待完成/);
@@ -175,6 +176,27 @@ test('source title notes remain separate from metadata and appear without rewrit
   assert.equal(legal.fields['問題分類'],'Act I｜Legal / Compliance');
   assert.match(legal.fields['探索狀態'],/Foundation PARTIAL/);
   assert.equal(data.find(d => d.id === 'AIM01').titleNoteHtml,'');
+});
+
+test('all 99 current cases have explicit files and stable routes, with original eight L3 entrances retained', () => {
+  const categoryIds = Object.values(categoryData.categories).flatMap(c => c.ids).sort();
+  assert.equal(data.length,99);
+  assert.deepEqual(data.map(d => d.id).sort(),categoryIds);
+  assert.equal(new Set(data.map(d => d.url)).size,99);
+  assert.equal(new Set(data.map(d => d.sourceFile)).size,99);
+  for (const entry of data) {
+    assert.equal(entry.website.status,entry.fields['探索狀態']);
+    assert.equal(entry.url,`/problems/${entry.id.toLowerCase()}/`);
+  }
+  const engineering = JSON.parse(fs.readFileSync(new URL('../src/_data/l3Registry.json',import.meta.url),'utf8'));
+  const legacy = ['CS07','P02','CS02','DEV04','L06','S01','VER02','VER06'];
+  for (const id of legacy) {
+    assert.ok(engineering[id].enabled);
+    assert.ok(data.find(d => d.id === id));
+    assert.equal(data.find(d => d.id === id).humanAcceptance,'pending');
+  }
+  assert.equal(fs.existsSync(new URL('../src/content/l2/VER2_L2.md',import.meta.url)),false);
+  assert.equal(fs.existsSync(new URL('../src/content/l2/VER6_L2.md',import.meta.url)),false);
 });
 
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {

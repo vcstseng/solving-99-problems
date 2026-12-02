@@ -16,7 +16,7 @@ export default function () {
     return { ...document, sourceFile: entry.file,
       // The original document fields stay separate from catalogue display names.
       website: { category: category.name,
-        status: problem?.status || document.fields['探索狀態'],
+        status: document.fields['探索狀態'],
         color: category.color, foreground: category.foreground },
       url: `/problems/${id.toLowerCase()}/` };
   });

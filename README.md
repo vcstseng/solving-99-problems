@@ -1,10 +1,10 @@
 # Solving 99 Problems｜AI 解題實錄
 
-獨立的靜態網站專案。首頁包含專案介紹、案例卡片及可搜尋、組合篩選、分頁的 99 題問題庫。已完成八個 L2：CS07、P02、CS02、DEV04、L06、S01、VER02、VER06，全部使用同一套 Markdown Renderer。八個案例均另提供工程深讀頁面。Hero 以領域色塊中的完整標題為主，識別碼縮小。
+獨立的靜態網站專案。99 題 L2 已全部同步新版 Markdown，使用同一套共用版型、分類配色與動態目錄；原有八題保留工程深讀入口。L1 題庫介面及其既有資料暫時保留，尚未整合新版內容。Hero 以領域色塊中的完整標題為主，識別碼縮小。
 
 ## 開發與建置
 
-新版 L2 已上線 AIM01–AIM07、COL01–COL03、GOV01–GOV05／GOV08、SEC01–SEC07、VER01／VER03–VER05／VER07、DEV01–DEV03／DEV05–DEV08、E01–E04、MG01–MG04、M01–M04、P01／P03–P05、F01–F08、H01–H07、O01–O05、CS01／CS03–CS06、L01–L05、SC01–SC04、S02–S07 共 91 題（另保留原有 8 題），沿用共用版型，尚未接入 L1 題庫。分類配色集中於 `src/_data/l2Categories.json`，依正式 Register 的 ID、領域及 Category Code 建立明確對應；原 Markdown 的細分類仍保留顯示。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。Metadata 支援粗體與一般清單格式，標題後的原始引言副標另行保留；獨立 `$$` 公式沿用既有 KaTeX 做靜態排版，保留原始 TeX 與 MathML。
+全部 99 題 L2 已使用 `website layer 2` 的現行文件，既有網址保留。L2 的探索狀態直接取自原文，與尚未改版的 L1 顯示標籤分開。分類配色集中於 `src/_data/l2Categories.json`，依正式 Register 的 ID、領域及 Category Code 建立明確對應；原 Markdown 的細分類仍保留顯示。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。Metadata 支援粗體與一般清單格式，標題後的原始引言副標另行保留；獨立 `$$` 公式沿用既有 KaTeX 做靜態排版，保留原始 TeX 與 MathML。
 
 使用 Node.js 20.19+、npm、Eleventy 3、Nunjucks、Markdown、原生 JavaScript 與 CSS。`markdown-it` 為 Eleventy 已使用的解析器，登錄為直接依賴以處理內容與目錄；沒有新增前端框架。
 
@@ -22,7 +22,7 @@ npm run build
 ```text
 src/pages/index.njk                 首頁
 src/pages/about.njk                 關於專案：兩個探索方向與驗證方式
-src/pages/case.njk                  八個案例共用的 L2 版型
+src/pages/case.njk                  99 個案例共用的 L2 版型
 src/_lib/l2.js                      Markdown 解析、章節與目錄產生
 src/_data/l2Registry.json           明確 ID／檔名對應及啟用範圍
 src/_data/l2Cases.js                原文件欄位與網站顯示欄位分開整合

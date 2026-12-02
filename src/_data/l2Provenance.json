@@ -24,11 +24,11 @@
     "sha256": "e33db46ca1a2affbafba2eb602b1ee3c093ec65e6e99edf71704687e5a9bb27b"
   },
   "VER02": {
-    "file": "VER2_L2.md",
+    "file": "VER02_L2.md",
     "sha256": "818187ec47d5aa8ec698e63ae361d929522a12a0846391a3414f8d51ad29d3d0"
   },
   "VER06": {
-    "file": "VER6_L2.md",
+    "file": "VER06_L2.md",
     "sha256": "dbf52ee1836b27c3d9a38e3c86d28bdb2633361c0ff46ff4f99acc70ea0437f0"
   },
   "AIM01": {
