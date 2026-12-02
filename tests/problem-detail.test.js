@@ -77,7 +77,6 @@ test('current categories cover 99 explicit IDs with distinct accessible colours'
 
 test('ten additional L2 cases retain source states without leaking into the old L1 catalogue', () => {
   const ids = ['AIM02','AIM03','AIM04','AIM05','AIM06','AIM07','COL01','COL02','COL03','GOV01'];
-  assert.equal(data.length,39);
   for (const id of ids) {
     const entry = data.find(d => d.id === id);
     assert.ok(entry,id);
@@ -118,6 +117,23 @@ test('VER07 renders all four source equations with exact TeX and accessible Math
   assert.equal((html.match(/<math /g) || []).length,4);
   assert.doesNotMatch(html,/\$\$/);
   assert.equal(data.find(d => d.id === 'AIM01').hasMath,false);
+});
+
+test('third batch publishes twenty cases with original states and no L1 activation', () => {
+  const ids = ['DEV05','DEV06','DEV07','DEV08','E01','E02','E03','E04','MG01','MG02','MG03','MG04','M01','M02','M03','M04','P01','P03','P04','P05'];
+  assert.equal(data.length,59);
+  assert.equal(data.filter(d => registry[d.id].catalogue === false).length,51);
+  for (const id of ids) {
+    const entry = data.find(d => d.id === id);
+    assert.ok(entry,id);
+    assert.equal(entry.url,`/problems/${id.toLowerCase()}/`);
+    assert.equal(entry.website.status,entry.fields['探索狀態']);
+    assert.equal(registry[id].catalogue,false);
+    assert.equal(research().problems.find(p => p.id === id)?.detailUrl || null,null);
+  }
+  assert.match(data.find(d => d.id === 'DEV05').fields['探索狀態'], /NOT VERIFIED/);
+  assert.match(data.find(d => d.id === 'P03').fields['探索狀態'], /Fixed Synthetic/);
+  assert.equal(data.find(d => d.id === 'P03').humanAcceptance,'pending');
 });
 
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {

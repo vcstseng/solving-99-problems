@@ -4,7 +4,7 @@
 
 ## 開發與建置
 
-新版 L2 已上線 AIM01–AIM07、COL01–COL03、GOV01–GOV05／GOV08、SEC01–SEC07、VER01／VER03–VER05／VER07、DEV01–DEV03 共 31 題（另保留原有 8 題），沿用共用版型，尚未接入 L1 題庫。分類配色集中於 `src/_data/l2Categories.json`，依正式 Register 的 ID、領域及 Category Code 建立明確對應；原 Markdown 的細分類仍保留顯示。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。Metadata 支援粗體與一般清單格式；獨立 `$$` 公式沿用既有 KaTeX 做靜態排版，保留原始 TeX 與 MathML。
+新版 L2 已上線 AIM01–AIM07、COL01–COL03、GOV01–GOV05／GOV08、SEC01–SEC07、VER01／VER03–VER05／VER07、DEV01–DEV03／DEV05–DEV08、E01–E04、MG01–MG04、M01–M04、P01／P03–P05 共 51 題（另保留原有 8 題），沿用共用版型，尚未接入 L1 題庫。分類配色集中於 `src/_data/l2Categories.json`，依正式 Register 的 ID、領域及 Category Code 建立明確對應；原 Markdown 的細分類仍保留顯示。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。Metadata 支援粗體與一般清單格式；獨立 `$$` 公式沿用既有 KaTeX 做靜態排版，保留原始 TeX 與 MathML。
 
 使用 Node.js 20.19+、npm、Eleventy 3、Nunjucks、Markdown、原生 JavaScript 與 CSS。`markdown-it` 為 Eleventy 已使用的解析器，登錄為直接依賴以處理內容與目錄；沒有新增前端框架。
 
