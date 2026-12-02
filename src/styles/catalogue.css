@@ -1,0 +1,65 @@
+.explorer-intro { padding-block: 66px 58px; }
+.explorer-intro h1 { font-size: clamp(2.6rem, 4.5vw, 4rem); line-height: 1.4; max-width: 18em; margin-top: 20px; text-wrap: balance; }
+.explorer-description { margin-top: 23px; font: 1.125rem/1.9 var(--serif); max-width: 38em; }
+.intro-actions { display: flex; align-items: center; gap: 30px; margin-top: 28px; }
+.intro-actions .primary-link { margin-top: 0; }
+.intro-actions p { font-size: .875rem; color: var(--muted); }
+.catalogue-page .featured { padding-top: 0; }
+.catalogue-page .feature-card { grid-template-columns: 1.1fr 1fr; gap: 40px; }
+.catalogue-page .feature-card .card-title-block { min-height: 270px; }
+.catalogue-page .feature-card .card-information { justify-content: center; }
+.catalogue-page .card-footer { margin-top: auto; justify-content: flex-end; }
+.catalogue-page .feature-card .card-footer { margin-top: 0; }
+.curated-grid { margin-top: 30px; }
+.catalogue-page .card-title-block { min-height: 185px; }
+.catalogue-page .card-title-block h3 { font-size: 1.5rem; }
+.catalogue-page .feature-card .card-title-block h3 { font-size: clamp(1.7rem, 2.4vw, 2.1rem); }
+.catalogue-page .card-preview { line-height: 1.85; }
+.catalogue-page .library { padding-top: 64px; }
+.catalogue-page .explorer-filters { grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr) auto; gap: 24px; padding: 22px; }
+.explorer-list-head, .explorer-row { display: grid; grid-template-columns: 86px minmax(0, 1fr) 140px 20px; gap: 24px; }
+.explorer-list-head { padding: 12px 16px; background: var(--wash); font-size: .8125rem; }
+.explorer-row { position: relative; align-items: start; padding: 22px 16px; border-bottom: 1px solid var(--rule); }
+.explorer-row:hover, .explorer-row:focus-within { background: #f0eee7; }
+.explorer-id { font: 1rem/1.8 Georgia, serif; padding-top: 3px; }
+.explorer-copy { min-width: 0; }
+.explorer-copy h3 { font-size: 1.2rem; line-height: 1.65; }
+.explorer-copy a { text-decoration: none; }
+.explorer-copy a::after { content: ''; position: absolute; inset: 0; }
+.explorer-copy a:focus-visible { outline: none; }
+.explorer-copy a:focus-visible::after { outline: 2px solid var(--teal); outline-offset: -2px; }
+.explorer-summary { color: var(--muted); font-size: .875rem; line-height: 1.8; margin-top: 5px; }
+.explorer-category { display: flex; align-items: baseline; gap: 8px; font-size: .8125rem; padding-top: 6px; }
+.explorer-category::before { content: ''; flex: 0 0 7px; height: 7px; background: var(--domain-color); }
+.explorer-arrow { color: var(--muted); padding-top: 3px; }
+.catalogue-page .pagination-footer { padding-top: 24px; }
+@media (max-width: 1000px) {
+  .catalogue-page .feature-card { gap: 25px; }
+  .explorer-list-head, .explorer-row { grid-template-columns: 70px minmax(0, 1fr) 110px 16px; gap: 16px; }
+  .catalogue-page .card-title-block { min-height: 210px; }
+}
+@media (max-width: 760px) {
+  .explorer-intro { padding-block: 38px 42px; }
+  .explorer-intro h1 { font-size: clamp(2rem, 7.2vw, 3rem); line-height: 1.55; text-wrap: initial; }
+  .explorer-description { font-size: 1.0625rem; margin-top: 19px; }
+  .intro-actions { align-items: start; flex-direction: column; gap: 13px; margin-top: 23px; }
+  .catalogue-page .feature-card { display: flex; gap: 0; }
+  .catalogue-page .feature-card .card-title-block, .catalogue-page .card-title-block { min-height: auto; }
+  .catalogue-page .feature-card .card-title-block h3 { font-size: 1.8rem; }
+  .catalogue-page .card-title-block h3 { font-size: 1.55rem; }
+  .catalogue-page .feature-card .card-footer { margin-top: 0; }
+  .curated-grid { margin-top: 24px; }
+  .catalogue-page .library { padding-top: 42px; }
+  .catalogue-page .explorer-filters { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 16px; }
+  .catalogue-page .explorer-filters .search-field { grid-column: 1 / -1; }
+  .catalogue-page .explorer-filters .reset-button { grid-column: 2; align-self: end; min-height: 44px; padding: 8px 0; }
+  .explorer-list-head { display: none; }
+  .explorer-row { grid-template-columns: 1fr 20px; gap: 8px 12px; padding: 21px 0; }
+  .explorer-id { grid-column: 1; grid-row: 1; padding-top: 0; font-size: .875rem; }
+  .explorer-category { grid-column: 1; grid-row: 3; padding-top: 0; }
+  .explorer-copy { grid-column: 1; grid-row: 2; }
+  .explorer-copy h3 { font-size: 1.2rem; }
+  .explorer-summary { margin-top: 7px; }
+  .explorer-arrow { grid-column: 2; grid-row: 2; }
+  .catalogue-page .pagination-footer { align-items: start; }
+}

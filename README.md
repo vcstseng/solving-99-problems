@@ -1,10 +1,10 @@
 # Solving 99 Problems｜AI 解題實錄
 
-獨立的靜態網站專案。99 題 L2 已全部同步新版 Markdown，使用同一套共用版型、分類配色與動態目錄；原有八題保留工程深讀入口。L1 題庫介面及其既有資料暫時保留，尚未整合新版內容。Hero 以領域色塊中的完整標題為主，識別碼縮小。
+獨立的靜態網站專案。99 題 L2 已全部同步新版 Markdown，使用同一套共用版型、分類配色與動態目錄；原有八題保留工程深讀入口。L1 已整合新版 99 題，提供問題搜尋、17 類篩選、分頁及 L2 閱讀入口。Hero 以領域色塊中的完整標題為主，識別碼縮小。
 
 ## 開發與建置
 
-全部 99 題 L2 已使用 `website layer 2` 的現行文件，既有網址保留。L2 的探索狀態直接取自原文，與尚未改版的 L1 顯示標籤分開。分類配色集中於 `src/_data/l2Categories.json`，依正式 Register 的 ID、領域及 Category Code 建立明確對應；原 Markdown 的細分類仍保留顯示。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。Metadata 支援粗體與一般清單格式，標題後的原始引言副標另行保留；獨立 `$$` 公式沿用既有 KaTeX 做靜態排版，保留原始 TeX 與 MathML。
+全部 99 題 L2 已使用 `website layer 2` 的現行文件，既有網址保留。L2 的探索狀態直接取自原文，不轉換成簡化的完成標籤；L1 暫不呈現未經確認的成熟度分類。分類配色集中於 `src/_data/l2Categories.json`，依正式 Register 的 ID、領域及 Category Code 建立明確對應；原 Markdown 的細分類仍保留顯示。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。Metadata 支援粗體與一般清單格式，標題後的原始引言副標另行保留；獨立 `$$` 公式沿用既有 KaTeX 做靜態排版，保留原始 TeX 與 MathML。
 
 使用 Node.js 20.19+、npm、Eleventy 3、Nunjucks、Markdown、原生 JavaScript 與 CSS。`markdown-it` 為 Eleventy 已使用的解析器，登錄為直接依賴以處理內容與目錄；沒有新增前端框架。
 
@@ -30,7 +30,10 @@ src/_data/l2Provenance.json         L2 原檔匯入校驗碼
 src/content/l2/                     原始 L2 Markdown 的逐位元組副本
 src/_data/problems.json             99 題原始定義與分類快照
 src/_data/researchMetadata.json     首頁已核實的技術／工具及既有導讀
-src/_data/research.js               首頁共用案例資料
+src/_data/research.js               歷史題庫與既有 L3 相容資料
+src/_data/problemCatalogue.js       首頁使用的新版 L1 題庫資料
+src/_data/problemSummaries.json     對應 L2 問題情境的一句導讀
+src/_lib/problem-catalogue.js       L2／分類／實績證據的資料對應
 src/content/articles/              八篇 revised Articles 原始副本，保留首頁標題
 src/_includes/                     共用版型與首頁元件
 src/styles/                        全域及 L2 響應式樣式
@@ -51,13 +54,13 @@ npm run sync:l2 -- --source "<L2 Markdown directory>"
 npm run build
 ```
 
-目前本機已用忽略版本控制的 `l2-source.local` 指定研究專案的 L2 資料夾；也可設定 `L2_SOURCE_DIR` 覆蓋此來源。Eleventy 會監看該資料夾，在建置前同步最新八份 L2 原檔；僅寫入網站副本。沒有設定本機來源時，開發與 GitHub 建置皆只使用本專案副本，不依賴任何外部本機路徑。直接更新 `src/content/l2/` 也會觸發重新建置；若從研究來源更新，請使用同步命令以一併更新原檔校驗碼。
+目前本機已用忽略版本控制的 `l2-source.local` 指定研究專案的 L2 資料夾；也可設定 `L2_SOURCE_DIR` 覆蓋此來源。Eleventy 會監看該資料夾，在建置前同步已登錄的 99 份 L2 原檔；僅寫入網站副本。沒有設定本機來源時，開發與 GitHub 建置皆只使用本專案副本，不依賴任何外部本機路徑。直接更新 `src/content/l2/` 也會觸發重新建置；若從研究來源更新，請使用同步命令以一併更新原檔校驗碼。
 
-`l2Registry.json` 明確指定 `VER02 → VER2_L2.md`、`VER06 → VER6_L2.md`；不由檔名猜 ID。目前八個案例均為 enabled，依對應產生頁面，並核對文件標題內的原始 ID。原文件分類、研究狀態與案例類型保留於原始欄位。首頁與 L2 共用網站分類及「已完成探索／尚待探索」標籤；L2 額外顯示原文件分類、原始研究狀態與人工驗收 Pending，不將探索完成當作人工驗收通過。啟用 L2 的案例正式標題直接取自 L2 Markdown；首頁短摘要集中於 `researchMetadata.json`，不截取 L2 前 N 字，也不在執行時生成內容。
+`l2Registry.json` 明確指定案例 ID 與 Markdown 檔案（例如 `VER02 → VER02_L2.md`），不由檔名猜 ID。99 個案例均為 enabled。L2 的標題、原文件分類、探索狀態與案例類型直接取自文件；人工驗收獨立顯示，不將頁面已發布或探索完成當作人工驗收通過。首頁短摘要集中於 `researchMetadata.json`，不截取 L2 前 N 字，也不在執行時生成內容。
 
 Anchor 採穩定的章節編號或語意名稱，例如 `business-01`、`business-takeaways`、`technical-methods`、`technical-tools`、`technical-workflow`、`technical-takeaways`。H4 插入不改變主要 Anchor；同名標題會產生唯一 ID。TOC 僅列主要章節與 H3，H4 仍有可直接連結的 Anchor。
 
-桌面為正文加單一 Sticky TOC，標示目前閱讀位置；手機為單欄及可收合目錄。關閉 JavaScript 時，全文、表格、章節連結與原生目錄仍可閱讀，位置高亮需要 JavaScript。表格會換行，必要時可在表格區域內水平捲動。首頁列表展開與前往 L2 為獨立操作，尚未完成題目仍只顯示既有問題描述。
+桌面為正文加單一 Sticky TOC，標示目前閱讀位置；手機為單欄及可收合目錄。關閉 JavaScript 時，全文、表格、章節連結與原生目錄仍可閱讀，位置高亮需要 JavaScript。表格會換行，必要時可在表格區域內水平捲動。首頁列表點擊直接前往 L2，不在 L1 展開方法、證據或研究限制。
 
 ## L3 本機預覽與內容更新
 
@@ -76,9 +79,17 @@ npm run dev
 
 全站頁首共用 `src/_includes/components/site-header.njk`；「AI 管理 AI」連到框架頁，首頁原有精選案例區塊保留。桌面使用單一 Sticky 目錄，手機目錄可收合，選單開啟期間保留原閱讀章節。
 
-## 原始資料
+## L1 問題探索入口
 
-題庫來自 `99_Problems_AI淨價值審查_v4.xlsx` 的「原始題庫」：10 個商業領域 57 題，6 個 AI 分類 42 題，共 99 個唯一 ID；八個完成項目依既有 revised Articles 對應。首頁實際技術與工具維持共用的 `researchMetadata.json`，不把候選方案加入實績篩選。L2 正文使用已確認的 L2 文件，不從其他研究文件重新生成。
+`problemCatalogue` 已對應現行 99 題及 17 個分類，標題、完整概覽、原始探索狀態、案例類型與人工驗收來自共用 L2 解析器；分類名稱及配色取自正式 Register 快照 `l2Categories.json`，沒有重新保存一份標題或狀態。`detailUrl` 對應全部 99 個 L2，原有八題另有 `engineeringUrl`。不建立「有 L2 即完成」的布林欄位；狀態選項暫保留原始文字，尚未制定縮短顯示或狀態分組規則。
+
+實績篩選僅使用 `researchMetadata.json` 已具證據引用的技術與工具。尚未核對的 91 題以 `actualUse.state: not-reviewed` 區別，不表示沒有使用工具，也不自動從 Markdown 擷取候選方案加入實績。缺少獨立短摘要時 `preview` 為空；完整案例概覽仍保留。
+
+`npm run audit:l1` 會列出分類數量、舊新 ID 差異、分類變更、原始狀態及尚待核對的實績資料。舊清單有 21 個 ID 退出，新清單有 21 個 ID 加入；不能依順序或相同數字後綴配對。首頁已使用 `problemCatalogue`；`research.js`／`problems.json` 保留作歷史資料及既有 L3 相容用途，不再決定首頁的題目、分類或統計。原始 revised Articles 與 L2／L3 Markdown 均不修改。
+
+首頁沿用米白底、襯線標題與分類配色，提供人工精選的 CS07、P02、DEV04、L06，及完整 99 題列表。標題直接共用 L2；`problemSummaries.json` 的一句導讀依各題案例情境整理，僅說明問題，不補寫成果、不自動截取正文。精選長導讀保留於 `researchMetadata.json`，已對照相應 L2 的研究事實；Markdown 有實質變更時，需一併人工核對這兩處導讀。搜尋涵蓋 ID、標題、導讀與分類，與分類條件以 AND 組合；每頁 12／24／48 題，條件改變時回第一頁。停用 JavaScript 時仍可瀏覽全部 99 題及其連結。
+
+L1 不顯示技術／工具細節、未經定義的成熟度或舊的 8／91 完成統計。Updates、Capabilities 與 Evidence Explorer 尚未建立。既有 8 個 L3 入口保留；其餘案例的 `engineeringUrl` 為空，日後依 registry 啟用，不產生空按鈕或無效連結。
 
 ## GitHub Pages
 
