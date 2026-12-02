@@ -234,5 +234,85 @@
   "P05": {
     "file": "P05_L2.md",
     "sha256": "9ebb94211d4c25b26209e11f191ee008bce3b5194a2387d4421cbc7cd337ac9d"
+  },
+  "F01": {
+    "file": "F01_L2.md",
+    "sha256": "63902feb9bb9abefea5f431c04b59e301525b5be2da0d64fe682f6dbd0bee653"
+  },
+  "F02": {
+    "file": "F02_L2.md",
+    "sha256": "489dc444911ceadbbae4d7ef73634cc46237ed1cc80f3d9329171f36781fd0bb"
+  },
+  "F03": {
+    "file": "F03_L2.md",
+    "sha256": "ddbf0505b8569d4bfcbb8654cbccba865cf7affb7e5a50f301b9dc8ea65e9cac"
+  },
+  "F04": {
+    "file": "F04_L2.md",
+    "sha256": "dac6074188ebb9c40e9ad38b18bcd43b96d78d4928c36dececef57d302023423"
+  },
+  "F05": {
+    "file": "F05_L2.md",
+    "sha256": "2c1383bd83d96ebf58cfedb6d3cfa669319a227598f93a8c569f26a2e128aa33"
+  },
+  "F06": {
+    "file": "F06_L2.md",
+    "sha256": "778ecdef4371f9b674fa7949ea34a996b529d911eef97cb8d45b38f89744a595"
+  },
+  "F07": {
+    "file": "F07_L2.md",
+    "sha256": "b432b08925a69bc304754e3611610b857fd0d0ffec12530fc92307a3fc18f917"
+  },
+  "F08": {
+    "file": "F08_L2.md",
+    "sha256": "0de64eff8b829bf87b2ec07fa5b56e4f130d2cd19bccbfec03b78d16ad177cf8"
+  },
+  "H01": {
+    "file": "H01_L2.md",
+    "sha256": "154d2b6afe3b6e1a5a79065d427ba4a140bd4e433958a478755c6b714649757c"
+  },
+  "H02": {
+    "file": "H02_L2.md",
+    "sha256": "894990c451e5c1d47e00f373272921a60842ae113433815bc1bcdfa0576225eb"
+  },
+  "H03": {
+    "file": "H03_L2.md",
+    "sha256": "9932e3155d9cbdb4b9ddce0e279bccdf813ee467794d06314109d606094d24aa"
+  },
+  "H04": {
+    "file": "H04_L2.md",
+    "sha256": "980f7f6d8b5d975e0fea38c1a11b63d59be2415a7f850e899c3d5feb69e7d6df"
+  },
+  "H05": {
+    "file": "H05_L2.md",
+    "sha256": "cb46a56961ea0ae624757c6417624919687dd8ec98a855bc66d6b4c24c646119"
+  },
+  "H06": {
+    "file": "H06_L2.md",
+    "sha256": "2571361b416af8ed0b2f4c30b8357a9c68f182031e29d922f018affb6f3eaa38"
+  },
+  "H07": {
+    "file": "H07_L2.md",
+    "sha256": "e3c17bc5b0bfd4ebc1e6a8f57f3e308f856e49bd2b64dbc2ba9e19a724a89b45"
+  },
+  "O01": {
+    "file": "O01_L2.md",
+    "sha256": "6e78f0f7edd8b36e753b81c81e5dbc60c1d890fd65104200f342f055f8bf042d"
+  },
+  "O02": {
+    "file": "O02_L2.md",
+    "sha256": "cafc347cbaac3e085a0cf6fa7144ae1112ecc7aa9767cb9d8c677535d10bfe1f"
+  },
+  "O03": {
+    "file": "O03_L2.md",
+    "sha256": "71e692779829953ed971615c4886e7f24b2064d61623f4a424971aa1e8349cda"
+  },
+  "O04": {
+    "file": "O04_L2.md",
+    "sha256": "2a03c30d9198d0accab67a2737ee2cf791ca0137a66c3fd326f6cf83feca567f"
+  },
+  "O05": {
+    "file": "O05_L2.md",
+    "sha256": "562a3f45141e9621f6f2b5588c8d070d8ebb79341e15f8505b13b4966df9dc52"
   }
 }

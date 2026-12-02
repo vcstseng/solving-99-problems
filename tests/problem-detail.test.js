@@ -121,8 +121,6 @@ test('VER07 renders all four source equations with exact TeX and accessible Math
 
 test('third batch publishes twenty cases with original states and no L1 activation', () => {
   const ids = ['DEV05','DEV06','DEV07','DEV08','E01','E02','E03','E04','MG01','MG02','MG03','MG04','M01','M02','M03','M04','P01','P03','P04','P05'];
-  assert.equal(data.length,59);
-  assert.equal(data.filter(d => registry[d.id].catalogue === false).length,51);
   for (const id of ids) {
     const entry = data.find(d => d.id === id);
     assert.ok(entry,id);
@@ -134,6 +132,26 @@ test('third batch publishes twenty cases with original states and no L1 activati
   assert.match(data.find(d => d.id === 'DEV05').fields['探索狀態'], /NOT VERIFIED/);
   assert.match(data.find(d => d.id === 'P03').fields['探索狀態'], /Fixed Synthetic/);
   assert.equal(data.find(d => d.id === 'P03').humanAcceptance,'pending');
+});
+
+test('fourth batch retains finance HR and operations source states without L1 activation', () => {
+  const ids = ['F01','F02','F03','F04','F05','F06','F07','F08','H01','H02','H03','H04','H05','H06','H07','O01','O02','O03','O04','O05'];
+  assert.equal(data.length,79);
+  assert.equal(data.filter(d => registry[d.id].catalogue === false).length,71);
+  const catalogue = research().problems;
+  for (const id of ids) {
+    const entry = data.find(d => d.id === id);
+    assert.ok(entry,id);
+    assert.equal(entry.url,`/problems/${id.toLowerCase()}/`);
+    assert.equal(entry.website.status,entry.fields['探索狀態']);
+    assert.equal(registry[id].catalogue,false);
+    assert.equal(catalogue.find(p => p.id === id)?.detailUrl || null,null);
+  }
+  const operations = data.find(d => d.id === 'O02');
+  assert.equal(operations.fields['問題分類'],'營運管理／流程診斷（Process Mining & Exception Analysis）');
+  assert.match(operations.fields['探索狀態'],/Fixed Synthetic/);
+  assert.equal(operations.humanAcceptance,'pending');
+  assert.match(data.find(d => d.id === 'F03').fields['探索狀態'], /NOT VERIFIED/);
 });
 
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {
