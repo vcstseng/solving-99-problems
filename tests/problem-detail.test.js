@@ -77,7 +77,7 @@ test('current categories cover 99 explicit IDs with distinct accessible colours'
 
 test('ten additional L2 cases retain source states without leaking into the old L1 catalogue', () => {
   const ids = ['AIM02','AIM03','AIM04','AIM05','AIM06','AIM07','COL01','COL02','COL03','GOV01'];
-  assert.equal(data.length,19);
+  assert.equal(data.length,39);
   for (const id of ids) {
     const entry = data.find(d => d.id === id);
     assert.ok(entry,id);
@@ -90,13 +90,44 @@ test('ten additional L2 cases retain source states without leaking into the old 
   assert.equal(oldGov.completed,false);
 });
 
+test('second batch publishes twenty source-driven pages without changing L1 publication', () => {
+  const ids = ['GOV02','GOV03','GOV04','GOV05','GOV08','SEC01','SEC02','SEC03','SEC04','SEC05','SEC06','SEC07','VER01','VER03','VER04','VER05','VER07','DEV01','DEV02','DEV03'];
+  for (const id of ids) {
+    const entry = data.find(d => d.id === id);
+    assert.ok(entry,id);
+    assert.equal(entry.url,`/problems/${id.toLowerCase()}/`);
+    assert.equal(entry.website.status,entry.fields['探索狀態']);
+    assert.equal(registry[id].catalogue,false);
+    assert.equal(research().problems.find(p => p.id === id)?.detailUrl || null,null);
+  }
+  const security = data.find(d => d.id === 'SEC01');
+  assert.equal(security.fields['問題分類'],'AI 安全｜Indirect Prompt Injection');
+  assert.match(security.fields['探索狀態'],/No Observed Incremental Benefit/);
+  assert.equal(security.humanAcceptance,'pending');
+});
+
+test('VER07 renders all four source equations with exact TeX and accessible MathML', () => {
+  const entry = data.find(d => d.id === 'VER07');
+  const source = sourceFor(entry);
+  const formulas = [...source.matchAll(/^\$\$\s*\n([\s\S]*?)\n\$\$/gm)].map(m => m[1]);
+  assert.equal(formulas.length,4);
+  assert.equal(entry.hasMath,true);
+  const html = entry.sections.map(s => s.html).join('');
+  assert.equal((html.match(/class="equation"/g) || []).length,4);
+  for (const formula of formulas) assert.ok(html.includes(`<annotation encoding="application/x-tex">${markdown.utils.escapeHtml(formula)}</annotation>`));
+  assert.equal((html.match(/<math /g) || []).length,4);
+  assert.doesNotMatch(html,/\$\$/);
+  assert.equal(data.find(d => d.id === 'AIM01').hasMath,false);
+});
+
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {
   for (const entry of data) {
     const source = sourceFor(entry);
     const tokens = markdown.parse(source, {});
     const start = tokens.findIndex((t, i) => i > 2 && t.type === "heading_open");
     const expected = markdown.renderer.render(tokens.slice(start), markdown.options, {});
-    const actual = entry.sections.map(s => s.headingHtml + s.html).join("");
+    const raw = parseL2(source, entry.id, { renderMath:false });
+    const actual = raw.sections.map(s => s.headingHtml + s.html).join("");
     assert.equal(visible(actual), visible(expected), entry.id + " full body differs");
     assert.equal((actual.match(/<table>/g) || []).length, tokens.filter(t => t.type === "table_open").length);
     assert.equal((actual.match(/<p>/g) || []).length, (expected.match(/<p>/g) || []).length);

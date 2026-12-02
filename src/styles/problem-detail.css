@@ -18,6 +18,9 @@
 .plain-section-heading h2 { font-size:1.9rem; line-height:1.45; margin-bottom:22px; }
 .section-prose > :first-child { margin-top:0; }
 .section-prose p { margin-block:0 17px; }
+.section-prose .equation { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:10px 2px; margin-block:18px 24px; }
+.section-prose .equation .katex-display { margin:0; text-align:left; }
+.section-prose .equation .katex-display > .katex { text-align:left; }
 .section-prose h3 { font-size:1.5rem; line-height:1.5; margin-block:33px 18px; }
 .section-prose h4 { font-size:1.18rem; line-height:1.55; margin-block:25px 12px; color:color-mix(in srgb,var(--domain-color) 68%,var(--ink)); }
 .section-prose :is(h5,h6) { font-size:1.1rem; margin-block:22px 10px; }

@@ -1,4 +1,5 @@
 import MarkdownIt from "markdown-it";
+import katex from 'katex';
 
 // Use the Markdown AST rather than splitting paragraphs or maintaining a second
 // summary. Every source body token is rendered exactly once, in source order.
@@ -28,8 +29,27 @@ function headingAnchor(title, section, level, parent) {
   return `${parent || section}-${slug(title)}`;
 }
 
-export function parseL2(source, expectedId) {
+const displayMath = text => text.match(/^\$\$\s*\n([\s\S]*?)\n\s*\$\$$/);
+function renderL2Tokens(tokens, renderMath) {
+  if (!renderMath) return markdown.renderer.render(tokens, markdown.options, {});
+  const presentation = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const formula = tokens[i].type === 'paragraph_open' && tokens[i+1]?.type === 'inline'
+      && tokens[i+2]?.type === 'paragraph_close' ? displayMath(tokens[i+1].content) : null;
+    if (formula) {
+      const token = Object.assign(Object.create(Object.getPrototypeOf(tokens[i])), tokens[i]);
+      token.type = 'html_block';
+      token.content = `<div class="equation" role="region" aria-label="數學公式，可水平捲動" tabindex="0">${katex.renderToString(formula[1], { displayMode:true, throwOnError:true, trust:false, strict:'ignore', output:'htmlAndMathml' })}</div>\n`;
+      presentation.push(token);
+      i += 2;
+    } else presentation.push(tokens[i]);
+  }
+  return markdown.renderer.render(presentation, markdown.options, {});
+}
+
+export function parseL2(source, expectedId, { renderMath = true } = {}) {
   const tokens = markdown.parse(source.replace(/^\uFEFF/, ""), {});
+  const hasMath = tokens.some(t => t.type === 'inline' && displayMath(t.content));
   // Keep unpublished research references as their original labels, without
   // linking visitors to files outside the published website.
   for (const token of tokens) {
@@ -54,7 +74,8 @@ export function parseL2(source, expectedId) {
   const metadataTokens = tokens.slice(3, start);
   const fields = Object.fromEntries(metadataTokens.filter(t => t.type === "inline")
     .flatMap(t => t.content.split(/\r?\n/)).map(line => {
-      const field = line.match(/^\*\*([^：:]+)[：:]\*\*\s*(.+?)\s*$/u);
+      const field = line.match(/^\*\*([^：:]+)[：:]\*\*\s*(.+?)\s*$/u)
+        || line.match(/^([^：:*]+)[：:]\s*(.+?)\s*$/u);
       if (!field) throw new Error(`${expectedId}: unrecognized metadata: ${line}`);
       return [field[1], field[2]];
     }));
@@ -109,10 +130,10 @@ export function parseL2(source, expectedId) {
     const takeawayAt = s.tokens.findIndex((t, i) => t.type === "heading_open" && /重點收穫|Key Takeaways/.test(s.tokens[i + 1]?.content));
     if (takeawayAt >= 0) {
       const id = s.tokens[takeawayAt].attrGet("id");
-      s.html = markdown.renderer.render(s.tokens.slice(0, takeawayAt), markdown.options, {}) +
+      s.html = renderL2Tokens(s.tokens.slice(0, takeawayAt), renderMath) +
         `<section class="key-takeaways" aria-labelledby="${id}">` +
-        markdown.renderer.render(s.tokens.slice(takeawayAt), markdown.options, {}) + "</section>";
-    } else s.html = markdown.renderer.render(s.tokens, markdown.options, {});
+        renderL2Tokens(s.tokens.slice(takeawayAt), renderMath) + "</section>";
+    } else s.html = renderL2Tokens(s.tokens, renderMath);
     s.toc = [];
     const stack = [{ level: 1, children: s.toc }];
     for (const heading of s.headings.filter(h => h.level === 3)) {
@@ -126,6 +147,6 @@ export function parseL2(source, expectedId) {
   }
   const acceptanceText = source.match(/[^\n。]*(?:最終人工驗收|Human Final Acceptance)[^\n。]*/iu)?.[0] || "";
   const humanAcceptance = /待完成|仍待完成|pending/iu.test(acceptanceText) ? "pending" : null;
-  return { id: expectedId, title: match[2], fullTitle, fields, humanAcceptance, acceptanceText,
+  return { id: expectedId, title: match[2], fullTitle, fields, humanAcceptance, acceptanceText, hasMath,
     metadataHtml: markdown.renderer.render(metadataTokens, markdown.options, {}), sections };
 }
