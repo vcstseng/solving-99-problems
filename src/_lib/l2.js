@@ -72,7 +72,15 @@ export function parseL2(source, expectedId, { renderMath = true } = {}) {
   const start = tokens.findIndex((token, i) => i > 2 && token.type === "heading_open");
   if (start < 0) throw new Error(`${expectedId}: missing body`);
   const metadataTokens = tokens.slice(3, start);
-  const fields = Object.fromEntries(metadataTokens.filter(t => t.type === "inline")
+  const fieldTokens = [], titleNoteTokens = [];
+  let quoteDepth = 0;
+  for (const token of metadataTokens) {
+    if (token.type === 'blockquote_open') quoteDepth++;
+    if (quoteDepth) titleNoteTokens.push(token);
+    else fieldTokens.push(token);
+    if (token.type === 'blockquote_close') quoteDepth--;
+  }
+  const fields = Object.fromEntries(fieldTokens.filter(t => t.type === "inline")
     .flatMap(t => t.content.split(/\r?\n/)).map(line => {
       const field = line.match(/^\*\*([^：:]+)[：:]\*\*\s*(.+?)\s*$/u)
         || line.match(/^([^：:*]+)[：:]\s*(.+?)\s*$/u);
@@ -148,5 +156,6 @@ export function parseL2(source, expectedId, { renderMath = true } = {}) {
   const acceptanceText = source.match(/[^\n。]*(?:最終人工驗收|Human Final Acceptance)[^\n。]*/iu)?.[0] || "";
   const humanAcceptance = /待完成|仍待完成|pending/iu.test(acceptanceText) ? "pending" : null;
   return { id: expectedId, title: match[2], fullTitle, fields, humanAcceptance, acceptanceText, hasMath,
+    titleNoteHtml: markdown.renderer.render(titleNoteTokens, markdown.options, {}),
     metadataHtml: markdown.renderer.render(metadataTokens, markdown.options, {}), sections };
 }

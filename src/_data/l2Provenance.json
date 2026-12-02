@@ -314,5 +314,85 @@
   "O05": {
     "file": "O05_L2.md",
     "sha256": "562a3f45141e9621f6f2b5588c8d070d8ebb79341e15f8505b13b4966df9dc52"
+  },
+  "CS01": {
+    "file": "CS01_L2.md",
+    "sha256": "4e107946c0cd9bc70c064f4979826b9e219263dcc38dc3b8a7f1ed4d9dc45669"
+  },
+  "CS03": {
+    "file": "CS03_L2.md",
+    "sha256": "2b53d3df374c2aa2147b3efa7d987e2192dc1b0da22d9bf47b572cfbf46833ab"
+  },
+  "CS04": {
+    "file": "CS04_L2.md",
+    "sha256": "57ecf3405760602a9a1243962f2cb3f3f193f64889e23732175eabc80cca408e"
+  },
+  "CS05": {
+    "file": "CS05_L2.md",
+    "sha256": "33161066ac9f842d08dfe6304c80584f0ad6603d308bff94eb877d13ca6f361a"
+  },
+  "CS06": {
+    "file": "CS06_L2.md",
+    "sha256": "891a6f35c4341f61d40a7945d9dffa161096eb60f5b2678b92d702e5e1efcf13"
+  },
+  "L01": {
+    "file": "L01_L2.md",
+    "sha256": "b65da4d5cda04da6e7c0e9b984a7e39c26eb82856f0f267a8958f48f233b4fa5"
+  },
+  "L02": {
+    "file": "L02_L2.md",
+    "sha256": "fd652ca2d9d04988f6e72474da7d02fd1eff268fcbb05d507c23b75b2422bf10"
+  },
+  "L03": {
+    "file": "L03_L2.md",
+    "sha256": "6937b14dfbfe1d000985818d9cee43f976a2bc6fec83d157473b2be6b864eabd"
+  },
+  "L04": {
+    "file": "L04_L2.md",
+    "sha256": "af47518588a480a1a5a232942065137a03ecebd7270112ee2f26f7d0b8d079ba"
+  },
+  "L05": {
+    "file": "L05_L2.md",
+    "sha256": "4a82c43982a929b521f1b251f8db9f18a54a9292f3de09fe4f53a1ca4f43059f"
+  },
+  "SC01": {
+    "file": "SC01_L2.md",
+    "sha256": "2797d366b71712b53d4c52ca285b3dd4f8eda9fe12d946eb4fbbd5d1d378c249"
+  },
+  "SC02": {
+    "file": "SC02_L2.md",
+    "sha256": "7627c94b1295d83fa41a3dfb6d1b302a60be32b76deec9e51d09f39cd55ed8bf"
+  },
+  "SC03": {
+    "file": "SC03_L2.md",
+    "sha256": "f59d6c732fabf8cd4414f4c244138e7fc4c5df69cb76467a58008db6b52f0522"
+  },
+  "SC04": {
+    "file": "SC04_L2.md",
+    "sha256": "81fed5da1ea8e305abfd385b5bfec69171d8b27e5f7eb96ffff2476339bdddc2"
+  },
+  "S02": {
+    "file": "S02_L2.md",
+    "sha256": "4e76d1355dcf5d54af54bea07e37ab0515c1a558ecbf8b250b5642bb34eb534b"
+  },
+  "S03": {
+    "file": "S03_L2.md",
+    "sha256": "30137d309911dc20b7ca0d41a4eefe489724d728b1df96be36957cb1001b2be5"
+  },
+  "S04": {
+    "file": "S04_L2.md",
+    "sha256": "eb145f7157b9083037d83daee73f63e392d766135437efdb01b44a5b1a6f51c7"
+  },
+  "S05": {
+    "file": "S05_L2.md",
+    "sha256": "22d7ea032f641d7f4e830f4ea2fad91927adeeeabc6b595c98c9c2b4d9a2da8d"
+  },
+  "S06": {
+    "file": "S06_L2.md",
+    "sha256": "4885835ea22f9360373176debef42c051b3e6095d6ad3ce6a685d4438c09cda1"
+  },
+  "S07": {
+    "file": "S07_L2.md",
+    "sha256": "116a0a22fafdc32a4d33b7af4b011643084b4e12bd4524ddf1ac8ecdbfec8684"
   }
 }

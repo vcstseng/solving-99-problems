@@ -136,8 +136,6 @@ test('third batch publishes twenty cases with original states and no L1 activati
 
 test('fourth batch retains finance HR and operations source states without L1 activation', () => {
   const ids = ['F01','F02','F03','F04','F05','F06','F07','F08','H01','H02','H03','H04','H05','H06','H07','O01','O02','O03','O04','O05'];
-  assert.equal(data.length,79);
-  assert.equal(data.filter(d => registry[d.id].catalogue === false).length,71);
   const catalogue = research().problems;
   for (const id of ids) {
     const entry = data.find(d => d.id === id);
@@ -152,6 +150,31 @@ test('fourth batch retains finance HR and operations source states without L1 ac
   assert.match(operations.fields['探索狀態'],/Fixed Synthetic/);
   assert.equal(operations.humanAcceptance,'pending');
   assert.match(data.find(d => d.id === 'F03').fields['探索狀態'], /NOT VERIFIED/);
+});
+
+test('fifth batch retains twenty customer legal supply-chain and sales cases without L1 activation', () => {
+  const ids = ['CS01','CS03','CS04','CS05','CS06','L01','L02','L03','L04','L05','SC01','SC02','SC03','SC04','S02','S03','S04','S05','S06','S07'];
+  assert.equal(data.length,99);
+  assert.equal(data.filter(d => registry[d.id].catalogue === false).length,91);
+  const catalogue = research().problems;
+  for (const id of ids) {
+    const entry = data.find(d => d.id === id);
+    assert.ok(entry,id);
+    assert.equal(entry.url,`/problems/${id.toLowerCase()}/`);
+    assert.equal(entry.website.status,entry.fields['探索狀態']);
+    assert.equal(registry[id].catalogue,false);
+    assert.equal(catalogue.find(p => p.id === id)?.detailUrl || null,null);
+  }
+  assert.equal(data.find(d => d.id === 'S02').humanAcceptance,'pending');
+  assert.match(data.find(d => d.id === 'CS01').fields['探索狀態'], /NOT VERIFIED/);
+});
+
+test('source title notes remain separate from metadata and appear without rewriting', () => {
+  const legal = data.find(d => d.id === 'L05');
+  assert.equal(legal.titleNoteHtml,'<blockquote>\n<p>Risk-Based Audit Planning &amp; Emerging Risk Intelligence</p>\n</blockquote>\n');
+  assert.equal(legal.fields['問題分類'],'Act I｜Legal / Compliance');
+  assert.match(legal.fields['探索狀態'],/Foundation PARTIAL/);
+  assert.equal(data.find(d => d.id === 'AIM01').titleNoteHtml,'');
 });
 
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {

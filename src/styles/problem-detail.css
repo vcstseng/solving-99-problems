@@ -6,6 +6,8 @@
 .case-cover { display:flex; flex-direction:column; justify-content:space-between; gap:30px; background:var(--domain-color); color:var(--domain-foreground); padding:27px 30px; }
 .cover-kicker { display:flex; justify-content:space-between; gap:18px; font-size:.875rem; letter-spacing:.03em; }
 .case-cover h1 { font-size:clamp(1.85rem,2.7vw,2.25rem); line-height:1.5; margin-block:auto; padding-block:5px; letter-spacing:0; overflow-wrap:anywhere; text-wrap:balance; }
+.case-title-note { font:.9375rem/1.7 var(--sans); overflow-wrap:anywhere; }
+.case-title-note blockquote, .case-title-note p { margin:0; }
 .case-identity { display:flex; align-items:center; min-width:0; }
 .case-metadata { width:100%; border-top:1px solid var(--rule); padding-top:15px; display:grid; gap:8px; font-size:.875rem; line-height:1.65; }
 .case-metadata > div { display:grid; grid-template-columns:76px 1fr; gap:13px; }
