@@ -30,6 +30,21 @@ function headingAnchor(title, section, level, parent) {
 
 export function parseL2(source, expectedId) {
   const tokens = markdown.parse(source.replace(/^\uFEFF/, ""), {});
+  // Keep unpublished research references as their original labels, without
+  // linking visitors to files outside the published website.
+  for (const token of tokens) {
+    const stack = [];
+    for (const child of token.children || []) {
+      if (child.type === 'link_open') {
+        const unpublished = /^(?:\.\.\/)+cases\//i.test(child.attrGet('href') || '');
+        stack.push(unpublished);
+        if (unpublished) {
+          child.tag = 'span';
+          child.attrs = [['class', 'unpublished-reference'], ['title', '原始參考文件尚未公開']];
+        }
+      } else if (child.type === 'link_close' && stack.pop()) child.tag = 'span';
+    }
+  }
   if (tokens[0]?.type !== "heading_open" || tokens[0].tag !== "h1") throw new Error(`${expectedId}: missing case title`);
   const fullTitle = tokens[1].content;
   const match = fullTitle.match(/^([A-Z]+\d+)\s*[｜|]\s*(.+)$/u);

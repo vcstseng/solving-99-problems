@@ -30,5 +30,9 @@
   "VER06": {
     "file": "VER6_L2.md",
     "sha256": "dbf52ee1836b27c3d9a38e3c86d28bdb2633361c0ff46ff4f99acc70ea0437f0"
+  },
+  "AIM01": {
+    "file": "AIM01_L2.md",
+    "sha256": "ef3b18014f2981404bfbe4ed7ff5fa7df460e51609e911a52bcc7afd8a1dcf84"
   }
 }

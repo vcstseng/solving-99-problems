@@ -19,8 +19,9 @@ export default function (eleventyConfig) {
   // Optional local authoring source; portable builds use the repository copies.
   const localSource = process.env.L2_SOURCE_DIR || (fs.existsSync("l2-source.local") ? fs.readFileSync("l2-source.local", "utf8").trim() : "");
   if (localSource) {
+    const syncIds = process.env.L2_SYNC_IDS || (fs.existsSync('l2-sync-ids.local') ? fs.readFileSync('l2-sync-ids.local', 'utf8').trim() : '');
     eleventyConfig.addWatchTarget(localSource);
-    eleventyConfig.on("eleventy.before", () => syncL2(localSource));
+    eleventyConfig.on("eleventy.before", () => syncL2(localSource, { ids: syncIds.split(/[\s,]+/).filter(Boolean) }));
   }
   const l3Source = process.env.L3_SOURCE_DIR || (fs.existsSync("l3-source.local") ? fs.readFileSync("l3-source.local", "utf8").trim() : "");
   if (l3Source) {

@@ -12,18 +12,19 @@ const data = cases();
 const sourceFor = entry => fs.readFileSync(new URL(`../src/content/l2/${entry.sourceFile}`, import.meta.url), "utf8");
 const visible = html => html.replace(/<[^>]*>/g, "").replace(/\s+/g, "");
 
-test("all eight completed cases have L2 routes; filenames and display fields do not redefine identity", () => {
-  assert.deepEqual(data.map(d => d.id).sort(), ["CS02", "CS07", "DEV04", "L06", "P02", "S01", "VER02", "VER06"]);
+test("catalogue cases retain their L2 routes and display fields independently of the new pilot", () => {
+  const catalogueCases = data.filter(d => registry[d.id].catalogue !== false);
+  assert.deepEqual(catalogueCases.map(d => d.id).sort(), ["CS02", "CS07", "DEV04", "L06", "P02", "S01", "VER02", "VER06"]);
   assert.equal(registry.VER02.file, "VER2_L2.md");
   assert.equal(registry.VER06.file, "VER6_L2.md");
-  assert.deepEqual(research().problems.filter(p => p.detailUrl).map(p => p.id).sort(), data.map(d => d.id).sort());
+  assert.deepEqual(research().problems.filter(p => p.detailUrl).map(p => p.id).sort(), catalogueCases.map(d => d.id).sort());
   assert.equal(data[0].fields["問題分類"], "客戶服務");
   assert.equal(data[0].website.category, "客服");
   assert.equal(data[0].fields["探索狀態"], "已完成");
   assert.equal(data[0].website.status, "已完成探索");
   assert.equal(data[0].humanAcceptance, "pending");
   assert.equal(data[1].humanAcceptance, "pending");
-  for (const entry of data) {
+  for (const entry of catalogueCases) {
     const home = research().problems.find(p => p.id === entry.id);
     assert.equal(entry.title, home.title);
     assert.equal(entry.website.status, home.status);
@@ -31,6 +32,22 @@ test("all eight completed cases have L2 routes; filenames and display fields do 
   assert.match(data[1].fields["探索狀態"], /AI 方案未達預設目標/);
   assert.match(data[1].fields["探索狀態"], /最終人工驗收待完成/);
   assert.throws(() => parseL2(sourceFor(data[0]), "P02"), /ID mismatch/);
+});
+
+test("AIM01 uses the shared renderer without changing the homepage or upgrading its research status", () => {
+  const pilot = data.find(d => d.id === 'AIM01');
+  assert.equal(pilot.url, '/problems/aim01/');
+  assert.equal(pilot.title, '公司有十個 AI 專案，應該先投資哪一個？');
+  assert.equal(pilot.website.category, '企業 AI 管理');
+  assert.equal(pilot.website.status, pilot.fields['探索狀態']);
+  assert.match(pilot.website.status, /研究部分完成/);
+  assert.equal(pilot.humanAcceptance, 'pending');
+  assert.equal(research().problems.length, 99);
+  assert.equal(research().problems.some(p => p.id === 'AIM01'), false);
+  const html = pilot.sections.map(s => s.html).join('');
+  assert.equal((html.match(/class="unpublished-reference"/g) || []).length, 4);
+  assert.doesNotMatch(html, /href="\.\.\/cases\//);
+  for (const label of ['Research Deep Dive', 'Solution Overview', 'Security &amp; Governance Review', 'Closure']) assert.ok(html.includes(label));
 });
 
 test("rendered sections preserve every original body text, heading, list and table exactly once in order", () => {

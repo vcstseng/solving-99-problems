@@ -9,10 +9,12 @@ export default function () {
     const source = fs.readFileSync(new URL(`../content/l2/${entry.file}`, import.meta.url), "utf8");
     const document = parseL2(source, id);
     const problem = problems.find(p => p.id === id);
-    if (!problem?.completed) throw new Error(`${id}: no completed homepage case`);
+    if (!problem && entry.catalogue !== false) throw new Error(`${id}: missing catalogue mapping`);
     return { ...document, sourceFile: entry.file,
       // The original document fields stay separate from catalogue display names.
-      website: { category: problem.domain, status: problem.status, color: problem.color, foreground: problem.foreground },
-      url: problem.detailUrl };
+      website: { category: problem?.domain || document.fields['問題分類'],
+        status: problem?.status || document.fields['探索狀態'],
+        color: problem?.color || entry.color || '#087b76', foreground: problem?.foreground || entry.foreground || '#ffffff' },
+      url: `/problems/${id.toLowerCase()}/` };
   });
 }

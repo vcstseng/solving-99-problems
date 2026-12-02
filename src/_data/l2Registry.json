@@ -30,5 +30,12 @@
   "VER06": {
     "file": "VER6_L2.md",
     "enabled": true
+  },
+  "AIM01": {
+    "file": "AIM01_L2.md",
+    "enabled": true,
+    "catalogue": false,
+    "color": "#747334",
+    "foreground": "#ffffff"
   }
 }

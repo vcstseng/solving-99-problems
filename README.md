@@ -4,6 +4,8 @@
 
 ## 開發與建置
 
+新版 L2 目前先上線 AIM01 示範頁 `/problems/aim01/`，沿用共用版型，尚未接入 L1 題庫。單題更新可使用 `npm run sync:l2 -- --source "D:/solving-99/website layer 2" --id AIM01`，只替換該題並保留其他案例的來源校驗碼。選擇性本機自動同步可在忽略追蹤的 `l2-sync-ids.local` 填入 ID（逗號或換行分隔）；沒有指定 ID 時仍同步全部已登錄案例。原始研究參考文件尚未公開時保留原連結文字，不產生無效網站連結。
+
 使用 Node.js 20.19+、npm、Eleventy 3、Nunjucks、Markdown、原生 JavaScript 與 CSS。`markdown-it` 為 Eleventy 已使用的解析器，登錄為直接依賴以處理內容與目錄；沒有新增前端框架。
 
 ```sh
