@@ -6,6 +6,7 @@ import fs from "node:fs";
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addFilter("take", (items, count) => items.slice(0, count));
+  eleventyConfig.addFilter("discoveryData", catalogue => JSON.stringify({categories: catalogue.categories, problems: catalogue.problems.map(({id,title,summary,domain,detailUrl}) => ({id,title,summary,domain,detailUrl}))}).replace(/</g, '\\u003c'));
   eleventyConfig.addPassthroughCopy({ "public/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/styles": "styles" });
   eleventyConfig.addPassthroughCopy({ "node_modules/@mermaid-js/tiny/dist/mermaid.tiny.js": "assets/vendor/mermaid.tiny.js" });
