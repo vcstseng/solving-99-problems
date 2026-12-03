@@ -1,39 +1,28 @@
-const data = JSON.parse(document.querySelector('#discovery-data').textContent);
-const base = document.querySelector('[data-root]').dataset.root.replace(/\/$/, '');
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const params = new URLSearchParams(location.search);
-let category = params.get('category') || '';
-if (!data.categories.some(c => c.name === category)) category = '';
-let limit = Math.min(99, Math.max(18, Number(params.get('limit')) || 18));
-const categories = [{ name: '', count: data.problems.length }, ...data.categories];
-$('#category-list').innerHTML = categories.map(c => `<button data-category="${esc(c.name)}" aria-pressed="false">${esc(c.name || '全部')} <span>${c.count}</span></button>`).join('');
-$('#category-select').innerHTML = categories.map(c => `<option value="${esc(c.name)}">${esc(c.name || '全部問題')}（${c.count}）</option>`).join('');
-function render() {
-  const matches = data.problems.filter(p => !category || p.domain === category);
-  document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
-  $('#category-select').value = category;
-  $('#selection').textContent = `${category || '全部問題'} · ${matches.length} 題`;
-  $('#clear').hidden = !category;
-  $('#results').innerHTML = matches.slice(0, limit).map(p => `<a class="row" href="${base + p.detailUrl}"><span class="id">${p.id}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.summary || '問題摘要尚未整理')}</p><small>${esc(p.domain)}</small></div><span class="row-arrow" aria-hidden="true">→</span></a>`).join('');
-  $('#empty').hidden = !!matches.length;
-  $('#more').hidden = matches.length <= limit;
-  const u = new URL(location); u.search = '';
-  if (category) u.searchParams.set('category', category);
-  if (limit > 18) u.searchParams.set('limit', limit);
-  history.replaceState(history.state, '', u);
+const groups = [...document.querySelectorAll('.category-group')];
+const allButton = document.querySelector('#toggle-all');
+allButton.hidden = false;
+function updateButton() {
+  const open = groups.every(group => group.open);
+  allButton.setAttribute('aria-expanded', String(open));
+  allButton.innerHTML = `${open ? '收合' : '展開'}全部分類 <span aria-hidden="true">${open ? '−' : '＋'}</span>`;
 }
-function choose(value) { category = value; limit = 18; render(); }
-$('#category-list').addEventListener('click', e => { const button = e.target.closest('[data-category]'); if (button) choose(button.dataset.category); });
-$('#category-select').addEventListener('change', e => choose(e.target.value));
-$('#clear').onclick = () => choose('');
-$('#more').onclick = () => { limit += 18; render(); };
-// Preserve the exact list position for same-tab article navigation, including non-BFCache returns.
-const positionKey = () => `discovery-position:${location.pathname}${location.search}`;
-addEventListener('pagehide', () => { try { sessionStorage.setItem(positionKey(), String(scrollY)); } catch {} });
-render();
-addEventListener('pageshow', e => {
-  if (!e.persisted && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
-    try { const y = Number(sessionStorage.getItem(positionKey())); requestAnimationFrame(() => scrollTo(0, y)); } catch {}
-  }
+allButton.onclick = () => { const next = !groups.every(group => group.open); groups.forEach(group => { group.open = next; }); };
+groups.forEach(group => group.addEventListener('toggle', updateButton));
+// Reopen the selected category when following a shared URL or a browser history entry.
+function openLocation() {
+  const category = new URLSearchParams(location.search).get('category');
+  let hash = ''; try { hash = decodeURIComponent(location.hash.slice(1)); } catch {}
+  const group = groups.find(group => group.dataset.category === category || group.id === hash);
+  if (group) { group.open = true; requestAnimationFrame(() => group.scrollIntoView({ block: 'start' })); }
+}
+openLocation();
+addEventListener('hashchange', openLocation);
+const key = `l1-reading:${location.pathname}`;
+addEventListener('pagehide', () => {
+  try { sessionStorage.setItem(key, JSON.stringify({ open: groups.filter(g => g.open).map(g => g.id), y: scrollY })); } catch {}
 });
+// Native BFCache already restores both disclosure states and scroll position.
+if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' || location.hash === '#library') {
+  try { const state = JSON.parse(sessionStorage.getItem(key) || 'null'); if (state) { groups.forEach(g => { g.open = state.open.includes(g.id); }); if (location.hash !== '#library') requestAnimationFrame(() => scrollTo(0, state.y)); } } catch {}
+}
+updateButton();
