@@ -1,18 +1,46 @@
-const data=await fetch('data.json').then(r=>r.json());
-const base='https://vcstseng.github.io/solving-99-problems';
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let saved;try{saved=new Set(JSON.parse(localStorage.getItem('99-reading')||'[]'))}catch{saved=new Set()}
-let params=new URLSearchParams(location.search),category=params.get('category')||'',view=params.get('view')||'all',limit=18,round=0;
-
-if(innerWidth<851)$('#categories').open=false;
-const groups=[['CS07','MG02','P02'],['SC03','VER04','AIM01'],['H04','E01','F03']];
-function picks(){ $('#picks').innerHTML=groups[round%groups.length].map(id=>{const p=data.problems.find(p=>p.id===id);return `<article class="pick"><small>${p.id} / ${esc(p.domain)}</small><h3><a href="${base+p.detailUrl}" target="_blank" rel="noopener">${esc(p.title)} ↗</a></h3><p>${esc(p.summary||'')}</p></article>`}).join('') }
-function render(sync=true){const matches=data.problems.filter(p=>(!category||p.domain===category)&&(view!=='saved'||saved.has(p.id)));
-$('#category-list').innerHTML=[{name:'',count:99},...data.categories].map(c=>`<button class="${category===c.name?'active':''}" data-category="${esc(c.name)}" aria-pressed="${category===c.name}"><span>${esc(c.name||'全部問題')}</span><span>${c.count}</span></button>`).join('');
-$('#result-title').textContent=view==='saved'?'留待閱讀':category||'探索全部 99 個問題';$('#mode').textContent=view==='saved'?'YOUR READING LIST':'THE QUESTIONS';$('#count').textContent=`${matches.length} 個問題`;
-$('#saved-count').textContent=saved.size;$('.editorial').hidden=!!category||view==='saved';
-$('#results').innerHTML=matches.slice(0,limit).map(p=>`<article class="row"><span class="id">${p.id}</span><div><h3><a href="${base+p.detailUrl}" target="_blank" rel="noopener">${esc(p.title)} ↗</a></h3><p>${esc(p.summary||'問題摘要尚未整理')}</p><small>${esc(p.domain)}</small></div><button class="save" data-save="${p.id}" aria-label="${saved.has(p.id)?'取消收藏':'留待閱讀'} ${p.id}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id)?'●':'＋'}</button></article>`).join('');$('#empty').hidden=!!matches.length;$('#more').hidden=matches.length<=limit;
-if(sync){const u=new URL(location);u.search='';if(category)u.searchParams.set('category',category);if(view==='saved')u.searchParams.set('view',view);history.replaceState(null,'',u)} }
-$('#shuffle').onclick=()=>{round++;picks()};$('#more').onclick=()=>{limit+=18;render()};$('#clear').onclick=()=>{category='';view='all';limit=18;render()};
-document.addEventListener('click',e=>{const c=e.target.closest('[data-category]'),s=e.target.closest('[data-save]'),v=e.target.closest('[data-view]');if(c){category=c.dataset.category;limit=18;render()}if(s){saved.has(s.dataset.save)?saved.delete(s.dataset.save):saved.add(s.dataset.save);try{localStorage.setItem('99-reading',JSON.stringify([...saved]))}catch{}render()}if(v){view=v.dataset.view;category='';limit=18;render()}});
-picks();render();
+const data = await fetch('data.json').then(r => r.json());
+const base = 'https://vcstseng.github.io/solving-99-problems';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params = new URLSearchParams(location.search);
+let category = params.get('category') || '';
+if (!data.categories.some(c => c.name === category)) category = '';
+let limit = Math.min(99, Math.max(18, Number(params.get('limit')) || 18));
+const categories = [{ name: '', count: data.problems.length }, ...data.categories];
+$('#category-list').innerHTML = categories.map(c => `<button data-category="${esc(c.name)}" aria-pressed="false">${esc(c.name || '全部')} <span>${c.count}</span></button>`).join('');
+$('#category-select').innerHTML = categories.map(c => `<option value="${esc(c.name)}">${esc(c.name || '全部問題')}（${c.count}）</option>`).join('');
+$('#picks').innerHTML = ['CS07', 'MG02', 'P02'].map(id => {
+  const p = data.problems.find(p => p.id === id);
+  const color = data.categories.find(c => c.name === p.domain)?.color || "#c7c2b9";
+  return `<article class="pick" style="border-color:${esc(color)}"><span class="pick-meta">${p.id} · ${esc(p.domain)}</span><h3><a href="${base + p.detailUrl}">${esc(p.title)}</a></h3><p>${esc(p.summary || '')}</p><a class="pick-link" href="${base + p.detailUrl}" aria-label="閱讀 ${p.id}">閱讀問題 →</a></article>`;
+}).join('');
+function render() {
+  const matches = data.problems.filter(p => !category || p.domain === category);
+  document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
+  $('#category-select').value = category;
+  $('#result-title').textContent = '探索全部 99 個問題';
+  $('#count').textContent = `${matches.length} 個問題`;
+  $('#selection').textContent = `${category || '全部分類'} · 顯示 ${Math.min(limit, matches.length)} / ${matches.length} 題`;
+  $('#clear').hidden = !category;
+  $('#results').innerHTML = matches.slice(0, limit).map(p => `<a class="row" href="${base + p.detailUrl}"><span class="id">${p.id}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.summary || '問題摘要尚未整理')}</p><small>${esc(p.domain)}</small></div><span class="row-arrow" aria-hidden="true">→</span></a>`).join('');
+  $('#empty').hidden = !!matches.length;
+  $('#more').hidden = matches.length <= limit;
+  const u = new URL(location); u.search = '';
+  if (category) u.searchParams.set('category', category);
+  if (limit > 18) u.searchParams.set('limit', limit);
+  history.replaceState(history.state, '', u);
+}
+function choose(value) { category = value; limit = 18; render(); }
+$('#category-list').addEventListener('click', e => { const button = e.target.closest('[data-category]'); if (button) choose(button.dataset.category); });
+$('#category-select').addEventListener('change', e => choose(e.target.value));
+$('#clear').onclick = () => choose('');
+$('#more').onclick = () => { limit += 18; render(); };
+// Preserve the exact list position for same-tab article navigation, including non-BFCache returns.
+const positionKey = () => `discovery-position:${location.pathname}${location.search}`;
+addEventListener('pagehide', () => { try { sessionStorage.setItem(positionKey(), String(scrollY)); } catch {} });
+render();
+addEventListener('pageshow', e => {
+  if (!e.persisted && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    try { const y = Number(sessionStorage.getItem(positionKey())); requestAnimationFrame(() => scrollTo(0, y)); } catch {}
+  }
+});
