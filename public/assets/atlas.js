@@ -21,7 +21,8 @@ const lineLabels = {L:'法務／\n合規',VER:'可靠性\n與驗證',GOV:'治理
 const params = new URLSearchParams(location.search);
 let selected = data.categories.some(c=>c.code===params.get('topic'))?params.get('topic'):'CS';
 let expanded = params.get('all')==='1';
-let view = params.get('view')==='governance'?'governance':'problems';
+const validViews=new Set(['problems','governance','implementation']);
+let view = validViews.has(params.get('view'))?params.get('view'):'problems';
 $('#catalogue-count').textContent=`${data.problems.length} 題 · ${data.categories.length} 個分類`;
 $('#topic-select').innerHTML=data.categories.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}（${c.count}）</option>`).join('');
 const points=data.categories.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/data.categories.length;return {...c,x:320+252*Math.cos(a),y:360+270*Math.sin(a),i};});
@@ -37,11 +38,18 @@ function render({announce=true}={}){
  $('#topic-select').value=selected;$('#detail-title').textContent=c.name;
  document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
  $('.reading-panel').classList.toggle('governance-view',view==='governance');
- $('.boundary').hidden=view==='governance';
+ $('.reading-panel').classList.toggle('implementation-view',view==='implementation');
+ $('.boundary').hidden=view!=='problems';
  if(view==='governance'){
   const summary=data.governance?.[selected];
   $('#topic-count').textContent='治理導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
   $('#question-list').innerHTML=summary?`<div class="governance-overview"><h3>${esc(summary.title)}</h3>${summary.introductionHtml}</div><div class="governance-sections">${summary.sections.map(section=>`<section><h3>${esc(section.title)}</h3>${section.html}</section>`).join('')}</div><aside class="governance-evidence" aria-label="現有證據"><h3>現有證據</h3>${summary.evidenceHtml}</aside>`:`<div class="governance-overview"><h3>${esc(c.name)}的治理導讀尚未整理</h3><p>此分類的治理摘要尚未提供。你可以選擇其他主題，或切回問題探索。</p><button type="button" class="browse" data-return-problems>回到 Solving Problems →</button></div>`;
+ }else if(view==='implementation'){
+  const summary=data.implementation?.[selected];
+  $('#topic-count').textContent='實作導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
+  $('#question-list').innerHTML=summary?`<div class="governance-overview"><h3>${esc(summary.title)}</h3>${summary.introductionHtml}</div><div class="governance-sections">${summary.sections.map(section=>`<section><h3>${esc(section.title)}</h3>${section.html}</section>`).join('')}</div><aside class="governance-evidence" aria-label="實作與驗證現況"><h3>實作與驗證現況</h3>${summary.evidenceHtml}</aside>${summary.readingHtml?`<section class="implementation-reading"><h3>延伸閱讀</h3>${summary.readingHtml}</section>`:''}`:`<div class="governance-overview"><h3>${esc(c.name)}的實作導讀尚未提供</h3><p>此分類內容將依對應的流程、設計與實作證據補充。你可以選擇其他主題，或切回問題探索。</p><button type="button" class="browse" data-return-problems>回到 Solving Problems →</button></div>`;
+  // Markdown retains portable site paths; apply the same deployment base as L2 cards.
+  $('#question-list').querySelectorAll('a[href^="/problems/"]').forEach(a=>a.setAttribute('href',siteBase+a.getAttribute('href').replace(/^\//,'')));
  }else{
   $('#topic-count').textContent=`${problems.length} 個問題`;$('#topic-intro').hidden=false;$('#topic-intro').textContent=intros[selected]||'';
   function link(p,isLead=false){return `<a class="question ${isLead?'featured':''}" href="${siteBase}${p.detailUrl.replace(/^\//,'')}" aria-labelledby="title-${p.id}"><div class="question-kicker"><span>${esc(p.id)}</span>${isLead?'<small>精選閱讀</small>':''}${p.engineeringUrl?'<small>含工程深讀</small>':''}</div><div class="question-copy"><h3 id="title-${p.id}">${esc(p.title)}</h3><p>${esc(p.summary||'')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`;}
@@ -49,10 +57,10 @@ function render({announce=true}={}){
   const more=remaining.length-visible.length;$('#browse').hidden=remaining.length<=(lead?3:4);$('#browse').setAttribute('aria-expanded',String(expanded));$('#browse').textContent=expanded?'收起其餘問題 ↑':`展開其餘 ${more} 個問題 ↓`;
  }
  $('.reading-panel').classList.remove('changing');void $('.reading-panel').offsetWidth;$('.reading-panel').classList.add('changing');
- const u=new URL(location);u.searchParams.set('topic',selected);if(view==='governance')u.searchParams.set('view','governance');else u.searchParams.delete('view');if(expanded&&view==='problems')u.searchParams.set('all','1');else u.searchParams.delete('all');history.replaceState(null,'',u);
+ const u=new URL(location);u.searchParams.set('topic',selected);if(view!=='problems')u.searchParams.set('view',view);else u.searchParams.delete('view');if(expanded&&view==='problems')u.searchParams.set('all','1');else u.searchParams.delete('all');history.replaceState(null,'',u);
  remember();
 }
-function changeView(next){if(next===view)return;view=next;render();}
+function changeView(next){if(!validViews.has(next)||next===view)return;view=next;render();}
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
 $('#question-list').addEventListener('click',event=>{if(event.target.closest('[data-return-problems]'))changeView('problems');});
 function choose(code){if(code===selected)return;selected=code;expanded=false;render();}
@@ -133,5 +141,5 @@ reduced.addEventListener('change',motion);addEventListener('visibilitychange',mo
 const pauseButton=$('#motion-toggle');
 pauseButton.onclick=()=>{paused=!paused;pauseButton.textContent=paused?'開啟動態':'暫停動態';pauseButton.setAttribute('aria-pressed',String(paused));motion();};
 let restoreY=null;
-if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||location.hash==='#library')try{const s=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(s&&data.categories.some(c=>c.code===s.selected)){selected=s.selected;expanded=s.expanded;view=s.view==='governance'?'governance':'problems';restoreY=s.y;}}catch{}
+if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||location.hash==='#library')try{const s=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(s&&data.categories.some(c=>c.code===s.selected)){selected=s.selected;expanded=s.expanded;view=validViews.has(s.view)?s.view:'problems';restoreY=s.y;}}catch{}
 render();motion();if(restoreY!==null)requestAnimationFrame(()=>scrollTo(0,restoreY));addEventListener('pagehide',remember);

@@ -14,11 +14,17 @@
 .governance-evidence{margin-top:22px;border-left:2px solid var(--teal);padding-left:16px}
 .governance-evidence h3{font:600 .8125rem/1.7 var(--sans);margin-bottom:7px}
 .governance-evidence p{font:.875rem/1.85 var(--sans);color:var(--muted)}
+.implementation-reading{margin-top:25px;padding-top:20px;border-top:1px solid var(--rule)}
+.implementation-reading h3{font:600 .875rem/1.7 var(--sans);margin-bottom:10px}
+.implementation-reading ul{list-style:none;padding:0;margin:0}
+.implementation-reading li+li{margin-top:12px}
+.implementation-reading a{font:.9375rem/1.8 var(--serif);color:var(--teal);text-decoration:underline;text-decoration-thickness:1px}
+.implementation-reading a:hover{color:var(--ink)}
 :root{--muted:#59564f}
 .wordmark{font-weight:600}
 .identity-band{padding-block:23px 21px}
 .identity-band h1{font-weight:600;letter-spacing:.015em;text-wrap:balance}
-.directions{grid-template-columns:repeat(2,minmax(0,470px));gap:clamp(28px,5vw,80px);margin-top:12px}
+.directions{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:12px}
 .directions h2{font-weight:600}
 .directions p{color:#514e48;line-height:1.75;max-width:33em}
 .map-heading h2{font-weight:600}
@@ -43,7 +49,7 @@
 @media(max-width:700px){
   .identity-band{padding-block:21px 19px}
   .identity-band h1{font-size:21px;letter-spacing:0;line-height:1.6}
-  .directions{gap:18px;margin-top:12px}
+  .directions{grid-template-columns:1fr;gap:16px;margin-top:16px}
   .directions h2{font-size:17px}
   .directions p{font-size:13px;line-height:1.8}
   .reading-heading h2{font-size:32px}

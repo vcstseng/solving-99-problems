@@ -109,3 +109,9 @@ HTML Base plugin 調整資源與內部頁面 URL；頁內目錄使用 hash。`no
 首頁的 Solving Problems／Governing AI 切換保留分類選取，目前 17 個正式分類都有治理摘要，不建立治理詳細頁或空連結。摘要副本位於 `src/content/governance/`，由同一題庫 JSON 帶入右側 Panel。設定忽略追蹤的 `governance-source.local` 或 `GOVERNANCE_SOURCE_DIR` 後，建置會從指定來源同步已登錄的 Markdown；可攜式建置使用專案內副本，不依賴本機路徑。來源的「編輯依據」只供追溯，不作為網站文案。
 
 [企業 AI 治理摘要框架 v0.1](docs/governance-summary-framework-v0.1.md) 定義共用四面向、使用格式、證據追溯與六案文件對照。目前為待審候選框架，不代表跨企業驗證通過，也不取代既有 AI 元治理框架或研究治理規則；本輪僅新增儲存庫文件，網站介面維持原樣。
+
+## Implementing AI 分類導讀
+
+第三個探索模式沿用版圖與右側 Panel，17 個正式分類皆有導讀，各自包含需求與價值、工作流程、方案架構、實作與交付、營運驗證，以及實作現況與既有 L2 入口。內容是依現有研究與治理要求整理的導入方向，不代表 17 個已部署方案。Markdown 保留各分類全部 L2 來源、代表性流程與限制的定位；編輯依據不進入公開 Panel，不改寫研究或驗收狀態。
+
+內容副本位於 `src/content/implementation/`；可用忽略追蹤的 `implementation-source.local` 或 `IMPLEMENTATION_SOURCE_DIR` 指定本機編輯資料夾，建置前只同步明確登錄的檔案。README 與模板不匯入。沒有本機設定時建置使用專案副本，不依賴絕對路徑。`?topic=CS&view=implementation` 可直接開啟；延伸閱讀前往原 L2，不建立新的實作內頁。模式及分類會隨返回列表恢復，未提供的新分類保留空狀態。
