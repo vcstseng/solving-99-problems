@@ -2,6 +2,12 @@
 .detail-breadcrumb { flex-wrap:wrap; }
 .detail-page .reading-layout { grid-template-columns:minmax(0,1fr) 245px; gap:48px; }
 .detail-page .case-body { font-size:18px; line-height:1.85; }
+.detail-page .section-prose > :is(p,ul,ol,blockquote,.key-takeaways) { max-width:760px; }
+.detail-page .engineering-introduction { max-width:760px; }
+.case-info { width:100%; }
+.case-info > summary { display:none; cursor:pointer; min-height:44px; padding-block:10px; font:.875rem/1.6 var(--sans); }
+.case-info > summary small { display:block; color:var(--muted); font-size:.75rem; }
+.table-scroll[data-overflow="true"]::after { content:'← 左右滑動查看完整表格 →'; display:block; position:sticky; left:0; width:fit-content; padding-top:9px; font:.75rem/1.6 var(--sans); color:var(--muted); }
 .detail-page .case-section { margin-bottom:64px; }
 .detail-page .section-prose p { margin-bottom:24px; }
 .detail-page .section-prose :is(ul,ol) { margin-block:16px 30px; }
@@ -29,7 +35,17 @@
   .site-header nav { gap:12px 24px; }
 }
 @media(max-width:760px) {
-  .detail-page .reading-layout { grid-template-columns:minmax(0,1fr); }
+  .case-info > summary { display:block; }
+  .problem-page .case-identity { margin-top:12px; }
+  .problem-page .case-info { border-block:1px solid var(--rule); }
+  .problem-page .case-metadata { border-top:0; padding-top:6px; padding-bottom:14px; }
+  .problem-page .case-cover { padding:20px; gap:16px; }
+  .problem-page .case-cover h1 { font-size:1.8rem; line-height:1.4; }
+  .problem-page .case-hero { margin-bottom:18px; }
+  .detail-page .reading-layout { grid-template-columns:minmax(0,1fr); gap:0; }
+  .case-info > summary { position:relative; padding-right:28px; }
+  .case-info > summary::after { content:'＋'; position:absolute; right:4px; top:10px; color:var(--teal); }
+  .case-info[open] > summary::after { content:'−'; }
   .detail-page .case-body { font-size:17px; line-height:1.85; }
   .detail-page .case-section { margin-bottom:48px; }
   .detail-page :is(.plain-section-heading,.chapter-band,.framework-section-heading) h2 { font-size:1.5rem; padding-left:14px; }

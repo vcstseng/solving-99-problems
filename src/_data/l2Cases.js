@@ -11,7 +11,7 @@ export default function () {
     if (!category) throw new Error(`${id}: missing current category mapping`);
     return { ...document, sourceFile: entry.file,
       // The original document fields stay separate from catalogue display names.
-      website: { category: category.name,
+      website: { category: category.name, code:Object.keys(categories).find(code=>categories[code]===category),
         status: document.fields['探索狀態'],
         color: category.color, foreground: category.foreground },
       url: `/problems/${id.toLowerCase()}/` };

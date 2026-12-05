@@ -1,7 +1,17 @@
+async function startAtlas(){
 const siteBase = new URL('../', import.meta.url).pathname;
-const response = await fetch(new URL('./atlas-data.json', import.meta.url));
-if (!response.ok) throw new Error('無法讀取題庫');
-const data = await response.json();
+let data;
+try {
+ const response=await fetch(new URL('./atlas-data.json',import.meta.url));
+ if(!response.ok)throw new Error('無法讀取題庫');
+ data=await response.json();
+ if(!Array.isArray(data.categories)||!Array.isArray(data.problems))throw new Error('題庫格式不完整');
+} catch {
+ document.querySelector('#atlas-load-status').hidden=false;
+ document.querySelector('#atlas-retry').addEventListener('click',()=>location.reload());
+ document.querySelectorAll('.direction-button,#topic-select,#map-toggle,#motion-toggle').forEach(button=>button.disabled=true);
+ return;
+}
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const intros = {
@@ -30,7 +40,15 @@ $('.connections').innerHTML=points.map(c=>`<path data-line="${esc(c.code)}" styl
 $('#nodes').innerHTML=points.map(c=>{const size=c.name.length<=2?65:c.name.length<=3?75:88;return `<button class="node" data-topic="${esc(c.code)}" style="--color:${esc(c.color)};--foreground:${esc(c.foreground)};--x:${c.x/640*100}%;--y:${c.y/720*100}%;--size:${size/640*100}%;--delay:${c.i*20}ms" aria-label="${esc(c.name)}，${c.count} 個問題" aria-pressed="false"><span>${esc(lineLabels[c.code]||c.name).replace(/\n/g,'<br>')}</span></button>`;}).join('');
 const stateKey='atlas-reading-v2';
 function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({selected,expanded,view,y:scrollY}));}catch{}}
-function render({announce=true}={}){
+function decorateReadingLinks(){
+ const returnUrl=new URL(location);returnUrl.hash=$('#problem-index').open?'#problem-index':'#library';
+ for(const a of document.querySelectorAll('#question-list a,#index-results a')){
+  const url=new URL(a.href);
+  if(url.origin===location.origin&&(url.pathname.startsWith(siteBase+'problems/')||url.pathname===siteBase+'ai-managing-ai/')){url.searchParams.set('returnTo',returnUrl.pathname+returnUrl.search+returnUrl.hash);a.href=url.href;}
+ }
+}
+addEventListener('atlas-contextchange',()=>{remember();decorateReadingLinks();});
+function render(){
  const c=data.categories.find(c=>c.code===selected),problems=data.problems.filter(p=>p.categoryCode===selected),lead=problems.find(p=>p.id===featured[selected]);
  const remaining=problems.filter(p=>p!==lead),visible=expanded?remaining:remaining.slice(0,lead?3:4);
  document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.topic===selected)));
@@ -44,6 +62,10 @@ function render({announce=true}={}){
   const summary=data.governance?.[selected];
   $('#topic-count').textContent='治理導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
   $('#question-list').innerHTML=summary?`<div class="governance-overview"><h3>${esc(summary.title)}</h3>${summary.introductionHtml}</div><div class="governance-sections">${summary.sections.map(section=>`<section><h3>${esc(section.title)}</h3>${section.html}</section>`).join('')}</div><aside class="governance-evidence" aria-label="現有證據"><h3>現有證據</h3>${summary.evidenceHtml}</aside>`:`<div class="governance-overview"><h3>${esc(c.name)}的治理導讀尚未整理</h3><p>此分類的治理摘要尚未提供。你可以選擇其他主題，或切回問題探索。</p><button type="button" class="browse" data-return-problems>回到 Solving Problems →</button></div>`;
+  if(summary){
+   const related=[...problems.filter(p=>p.engineeringUrl),...problems.filter(p=>!p.engineeringUrl)].slice(0,2);
+   $('#question-list').insertAdjacentHTML('beforeend',`<section class="implementation-reading"><h3>延伸閱讀</h3><ul>${related.map(p=>`<li><a href="${siteBase}${p.detailUrl.replace(/^\//,'')}">${esc(p.id)}｜${esc(p.title)}</a></li>`).join('')}</ul><p><a href="${siteBase}ai-managing-ai/">AI 元治理框架 →</a></p></section>`);
+  }
  }else if(view==='implementation'){
   const summary=data.implementation?.[selected];
   $('#topic-count').textContent='實作導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
@@ -51,14 +73,14 @@ function render({announce=true}={}){
   // Markdown retains portable site paths; apply the same deployment base as L2 cards.
   $('#question-list').querySelectorAll('a[href^="/problems/"]').forEach(a=>a.setAttribute('href',siteBase+a.getAttribute('href').replace(/^\//,'')));
  }else{
-  $('#topic-count').textContent=`${problems.length} 個問題`;$('#topic-intro').hidden=false;$('#topic-intro').textContent=intros[selected]||'';
+  $('#topic-count').textContent=`${problems.length} 個問題 · 解題探索`;$('#topic-intro').hidden=false;$('#topic-intro').textContent=intros[selected]||'';
   function link(p,isLead=false){return `<a class="question ${isLead?'featured':''}" href="${siteBase}${p.detailUrl.replace(/^\//,'')}" aria-labelledby="title-${p.id}"><div class="question-kicker"><span>${esc(p.id)}</span>${isLead?'<small>精選閱讀</small>':''}${p.engineeringUrl?'<small>含工程深讀</small>':''}</div><div class="question-copy"><h3 id="title-${p.id}">${esc(p.title)}</h3><p>${esc(p.summary||'')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`;}
   $('#question-list').innerHTML=(lead?link(lead,true):'')+visible.map(p=>link(p)).join('');
   const more=remaining.length-visible.length;$('#browse').hidden=remaining.length<=(lead?3:4);$('#browse').setAttribute('aria-expanded',String(expanded));$('#browse').textContent=expanded?'收起其餘問題 ↑':`展開其餘 ${more} 個問題 ↓`;
  }
  $('.reading-panel').classList.remove('changing');void $('.reading-panel').offsetWidth;$('.reading-panel').classList.add('changing');
  const u=new URL(location);u.searchParams.set('topic',selected);if(view!=='problems')u.searchParams.set('view',view);else u.searchParams.delete('view');if(expanded&&view==='problems')u.searchParams.set('all','1');else u.searchParams.delete('all');history.replaceState(null,'',u);
- remember();
+ remember();decorateReadingLinks();
 }
 function changeView(next){if(!validViews.has(next)||next===view)return;view=next;render();}
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
@@ -141,5 +163,8 @@ reduced.addEventListener('change',motion);addEventListener('visibilitychange',mo
 const pauseButton=$('#motion-toggle');
 pauseButton.onclick=()=>{paused=!paused;pauseButton.textContent=paused?'開啟動態':'暫停動態';pauseButton.setAttribute('aria-pressed',String(paused));motion();};
 let restoreY=null;
-if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||location.hash==='#library')try{const s=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(s&&data.categories.some(c=>c.code===s.selected)){selected=s.selected;expanded=s.expanded;view=validViews.has(s.view)?s.view:'problems';restoreY=s.y;}}catch{}
+if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||['#library','#problem-index'].includes(location.hash))try{const saved=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(saved&&saved.selected===selected&&saved.view===view)restoreY=saved.y;}catch{}
 render();motion();if(restoreY!==null)requestAnimationFrame(()=>scrollTo(0,restoreY));addEventListener('pagehide',remember);
+
+}
+startAtlas();

@@ -4,11 +4,12 @@
 .about-prose { max-width: 52em; margin-bottom: 26px; }
 .about-prose p + p { margin-top: 18px; }
 .about-why.about-section { margin-top: 0; }
-.direction-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.direction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .direction { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--rule); }
 .direction + .direction { border-left: 0; }
 .direction-heading { padding: 22px 28px 26px; background: var(--teal); color: white; }
 .direction-governance .direction-heading { background: #5d498c; }
+.direction-implementation .direction-heading { background:#3d6879; }
 .direction-heading h3 { font: 1rem/1.6 Georgia, serif; letter-spacing: .04em; }
 .direction-question { margin-top: 12px; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.5; text-wrap: balance; }
 .direction-body { flex: 1; display: flex; flex-direction: column; padding: 24px 28px; }

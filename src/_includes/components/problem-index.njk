@@ -1,0 +1,7 @@
+<details class="problem-index" id="problem-index">
+  <summary>找問題 <span>瀏覽全部 99 題 <span aria-hidden="true">＋</span></span></summary>
+  <div class="index-tools"><label for="problem-search">搜尋 ID、標題、摘要或分類</label><div class="index-search"><input id="problem-search" type="search" placeholder="例如：O02、報價、客服" autocomplete="off"><button type="button" id="clear-search">清除</button></div><p id="index-count" role="status" aria-live="polite">共 {{ problemCatalogue.problems.length }} 題</p></div>
+  <p id="index-empty" hidden>沒有符合的問題。試試其他關鍵字，或清除搜尋。</p>
+  <ol class="index-results" id="index-results">{% for problem in problemCatalogue.problems %}<li><a href="{{ problem.detailUrl }}"><span class="index-id">{{ problem.id }}</span><span><strong>{{ problem.title | escape }}</strong><small>{{ problem.summary | escape }}</small></span><span class="index-category">{{ problem.domain | escape }}</span></a></li>{% endfor %}</ol>
+  <noscript><p>目前可直接瀏覽全部題目；關鍵字篩選需要啟用 JavaScript。</p></noscript>
+</details>

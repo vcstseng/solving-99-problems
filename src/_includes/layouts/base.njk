@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ description or '99 個商業問題，AI 能解決多少？從商業問題出發，探索 AI 解法，透過實作與測試，看看哪些真的有效。' | escape }}">
+    <meta name="description" content="{{ description or '理解問題、比較方法、檢視證據，探索 AI 與其他解法的能力、限制及治理。' | escape }}">
     <title>{{ title | escape }}</title>
     <link rel="stylesheet" href="/styles/global.css">{% if cataloguePage %}<link rel="stylesheet" href="/styles/catalogue.css">{% endif %}
     {% if aboutPage %}<link rel="stylesheet" href="/styles/about.css">{% endif %}
@@ -12,9 +12,11 @@
     {% if frameworkPage %}<link rel="stylesheet" href="/styles/framework.css">{% endif %}
     {% if (engineeringPage and investigation.hasMath) or (detailPage and case.hasMath) %}<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">{% endif %}
     <link rel="stylesheet" href="/styles/reading-consistency.css">
+  <link rel="stylesheet" href="/styles/site-header.css">
   </head>
   <body id="top">
     <a class="skip-link" href="#main">跳至主要內容</a>
     {{ content | safe }}
+    {% if detailPage %}<script type="module" src="/assets/reading-navigation.js"></script>{% endif %}
   </body>
 </html>

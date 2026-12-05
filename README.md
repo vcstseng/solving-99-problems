@@ -90,7 +90,7 @@ npm run dev
 
 `npm run audit:l1` 會列出分類數量、舊新 ID 差異、分類變更、原始狀態及尚待核對的實績資料。舊清單有 21 個 ID 退出，新清單有 21 個 ID 加入；不能依順序或相同數字後綴配對。首頁已使用 `problemCatalogue`；`research.js`／`problems.json` 保留作歷史資料及既有 L3 相容用途，不再決定首頁的題目、分類或統計。原始 revised Articles 與 L2／L3 Markdown 均不修改。
 
-首頁沿用米白底、襯線標題與分類配色，提供人工精選的 CS07、P02、DEV04、L06，及完整 99 題列表。標題直接共用 L2；`problemSummaries.json` 的一句導讀依各題案例情境整理，僅說明問題，不補寫成果、不自動截取正文。精選長導讀保留於 `researchMetadata.json`，已對照相應 L2 的研究事實；Markdown 有實質變更時，需一併人工核對這兩處導讀。搜尋涵蓋 ID、標題、導讀與分類，與分類條件以 AND 組合；每頁 12／24／48 題，條件改變時回第一頁。停用 JavaScript 時仍可瀏覽全部 99 題及其連結。
+首頁使用固定分類版圖與右側導讀，提供 Solving Problems、Governing AI、Implementing AI 三種模式。可收合的「找問題」索引直接由同一份題庫產生 99 個連結，搜尋 ID、標題、摘要與分類；沒有 JavaScript 或版圖資料載入失敗時仍可瀏覽原生連結。來源文案與正式狀態保持原樣，不在執行時生成摘要。
 
 L1 不顯示技術／工具細節、未經定義的成熟度或舊的 8／91 完成統計。Updates、Capabilities 與 Evidence Explorer 尚未建立。既有 8 個 L3 入口保留；其餘案例的 `engineeringUrl` 為空，日後依 registry 啟用，不產生空按鈕或無效連結。
 
@@ -115,3 +115,9 @@ HTML Base plugin 調整資源與內部頁面 URL；頁內目錄使用 hash。`no
 第三個探索模式沿用版圖與右側 Panel，17 個正式分類皆有導讀，各自包含需求與價值、工作流程、方案架構、實作與交付、營運驗證，以及實作現況與既有 L2 入口。內容是依現有研究與治理要求整理的導入方向，不代表 17 個已部署方案。Markdown 保留各分類全部 L2 來源、代表性流程與限制的定位；編輯依據不進入公開 Panel，不改寫研究或驗收狀態。
 
 內容副本位於 `src/content/implementation/`；可用忽略追蹤的 `implementation-source.local` 或 `IMPLEMENTATION_SOURCE_DIR` 指定本機編輯資料夾，建置前只同步明確登錄的檔案。README 與模板不匯入。沒有本機設定時建置使用專案副本，不依賴絕對路徑。`?topic=CS&view=implementation` 可直接開啟；延伸閱讀前往原 L2，不建立新的實作內頁。模式及分類會隨返回列表恢復，未提供的新分類保留空狀態。
+
+## 導覽與閱讀檢查
+
+全站共用頁首及 `site-header.css`。L2 的返回入口明確指定分類；由 L1 進入時，以受限的站內 `returnTo` 延續探索模式、索引查詢與位置，並傳遞至工程深讀。手機可展開原始案例資訊，人工驗收待完成仍明示；正文段落限制行長，表格保留獨立寬度與捲動提示。
+
+`node scripts/audit-navigation.mjs` 檢查靜態索引、99 題返回分類與頁首；`node scripts/audit-reading-ui.mjs` 檢查全文、章節與目錄完整性。
