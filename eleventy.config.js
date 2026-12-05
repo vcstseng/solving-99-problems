@@ -1,3 +1,4 @@
+import { readingLabel, readingHeadings, readingFields } from "./src/_lib/reading-presentation.js";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { syncL2 } from "./scripts/sync-l2.mjs";
 import { syncL3 } from "./scripts/sync-l3.mjs";
@@ -5,6 +6,10 @@ import fs from "node:fs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
+  eleventyConfig.addFilter("readingLabel", readingLabel);
+  eleventyConfig.addFilter("readingHeadings", readingHeadings);
+  eleventyConfig.addFilter("readingFields", readingFields);
+  eleventyConfig.addFilter("atlasData", catalogue => JSON.stringify({categories:catalogue.categories,problems:catalogue.problems.map(({id,title,summary,domain,categoryCode,detailUrl,engineeringUrl})=>({id,title,summary,domain,categoryCode,detailUrl,engineeringUrl}))}).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("take", (items, count) => items.slice(0, count));
   eleventyConfig.addFilter("discoveryData", catalogue => JSON.stringify({categories: catalogue.categories, problems: catalogue.problems.map(({id,title,summary,domain,detailUrl}) => ({id,title,summary,domain,detailUrl}))}).replace(/</g, '\\u003c'));
   eleventyConfig.addPassthroughCopy({ "public/assets": "assets" });

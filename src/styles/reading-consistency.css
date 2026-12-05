@@ -1,0 +1,42 @@
+/* Shared reading conventions, independent of each document's chapter count. */
+.detail-breadcrumb { flex-wrap:wrap; }
+.detail-page .reading-layout { grid-template-columns:minmax(0,1fr) 245px; gap:48px; }
+.detail-page .case-body { font-size:18px; line-height:1.85; }
+.detail-page .case-section { margin-bottom:64px; }
+.detail-page .section-prose p { margin-bottom:24px; }
+.detail-page .section-prose :is(ul,ol) { margin-block:16px 30px; }
+.detail-page .section-prose li { margin-block:10px; }
+.detail-page .section-prose li > p { margin-bottom:8px; }
+.detail-page .section-prose h3 { font-size:1.4rem; line-height:1.65; margin-block:36px 20px; }
+.detail-page .section-prose h4 { color:color-mix(in srgb,var(--domain-color) 30%,var(--ink)); }
+.detail-page :is(.plain-section-heading,.chapter-band,.framework-section-heading) { background:transparent; color:var(--ink); border-top:1px solid var(--rule); padding:22px 0 0; margin-bottom:30px; }
+.detail-page :is(.plain-section-heading,.chapter-band,.framework-section-heading) h2 { border-left:4px solid var(--domain-color); padding-left:18px; font-size:1.8rem; line-height:1.55; margin:0; }
+.detail-page .case-toc a { line-height:1.65; border-left:2px solid transparent; padding-left:12px; }
+.detail-page .case-toc a[aria-current="location"] { border-left-color:var(--domain-color); }
+.detail-page .toc-ready .toc-group:not(.is-active) > .toc-children { display:none; }
+.detail-page .section-prose :is(td,th) { padding:16px; }
+.detail-page .table-scroll { margin-block:26px 32px; overscroll-behavior-inline:contain; }
+.problem-page .case-hero { display:block; margin-bottom:42px; }
+.problem-page .case-cover { padding:32px 38px 36px; gap:22px; }
+.problem-page .case-cover h1 { max-width:25em; font-size:clamp(2rem,3.5vw,3.15rem); line-height:1.4; margin:0; padding:0; text-wrap:pretty; }
+.problem-page .case-identity { margin-top:22px; }
+.problem-page .case-metadata { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 36px; padding-top:20px; }
+.problem-page .case-metadata > div { grid-template-columns:76px minmax(0,1fr); }
+.problem-page .case-metadata dd { overflow-wrap:anywhere; }
+@media(max-width:1100px) {
+  .detail-page .reading-layout { grid-template-columns:minmax(0,1fr) 210px; gap:30px; }
+  .site-header { flex-wrap:wrap; row-gap:14px; }
+  .site-header nav { gap:12px 24px; }
+}
+@media(max-width:760px) {
+  .detail-page .reading-layout { grid-template-columns:minmax(0,1fr); }
+  .detail-page .case-body { font-size:17px; line-height:1.85; }
+  .detail-page .case-section { margin-bottom:48px; }
+  .detail-page :is(.plain-section-heading,.chapter-band,.framework-section-heading) h2 { font-size:1.5rem; padding-left:14px; }
+  .problem-page .case-cover { padding:24px 22px 28px; }
+  .problem-page .case-cover h1 { font-size:2rem; }
+  .problem-page .case-metadata { grid-template-columns:1fr; gap:13px; }
+  .problem-page .case-hero { margin-bottom:26px; }
+  .detail-return { flex-wrap:wrap; }
+  .site-footer { flex-wrap:wrap; gap:18px; }
+}

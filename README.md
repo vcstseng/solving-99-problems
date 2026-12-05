@@ -1,6 +1,6 @@
 # Solving 99 Problems｜AI 解題實錄
 
-獨立的靜態網站專案。99 題 L2 已全部同步新版 Markdown，使用同一套共用版型、分類配色與動態目錄；原有八題保留工程深讀入口。L1 已整合新版 99 題，提供問題搜尋、17 類篩選、分頁及 L2 閱讀入口。Hero 以領域色塊中的完整標題為主，識別碼縮小。
+獨立的靜態網站專案。99 題 L2 已全部同步新版 Markdown，使用同一套共用版型、分類配色與動態目錄；原有八題保留工程深讀入口。L1 以 17 類問題版圖與右側閱讀預覽探索新版 99 題，直接連結 L2；手機可切換分類並展開版圖。題庫 JSON 由既有資料於建置時產生，沒有另一套研究資料來源。Hero 以領域色塊中的完整標題為主，識別碼縮小。
 
 ## 開發與建置
 
@@ -20,7 +20,10 @@ npm run build
 ## 檔案結構
 
 ```text
-src/pages/index.njk                 首頁
+src/pages/index.njk                 問題版圖首頁
+src/styles/atlas.css               首頁視覺樣式
+public/assets/atlas.js              版圖動態、分類選取與閱讀預覽
+src/atlas-data.njk                  由正式題庫產生首頁 JSON
 src/pages/about.njk                 關於專案：兩個探索方向與驗證方式
 src/pages/case.njk                  99 個案例共用的 L2 版型
 src/_lib/l2.js                      Markdown 解析、章節與目錄產生
