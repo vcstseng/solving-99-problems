@@ -21,26 +21,40 @@ const lineLabels = {L:'法務／\n合規',VER:'可靠性\n與驗證',GOV:'治理
 const params = new URLSearchParams(location.search);
 let selected = data.categories.some(c=>c.code===params.get('topic'))?params.get('topic'):'CS';
 let expanded = params.get('all')==='1';
+let view = params.get('view')==='governance'?'governance':'problems';
 $('#catalogue-count').textContent=`${data.problems.length} 題 · ${data.categories.length} 個分類`;
 $('#topic-select').innerHTML=data.categories.map(c=>`<option value="${esc(c.code)}">${esc(c.name)}（${c.count}）</option>`).join('');
 const points=data.categories.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/data.categories.length;return {...c,x:320+252*Math.cos(a),y:360+270*Math.sin(a),i};});
 $('.connections').innerHTML=points.map(c=>`<path data-line="${esc(c.code)}" style="--color:${esc(c.color)}"/>`).join('');
 $('#nodes').innerHTML=points.map(c=>{const size=c.name.length<=2?65:c.name.length<=3?75:88;return `<button class="node" data-topic="${esc(c.code)}" style="--color:${esc(c.color)};--foreground:${esc(c.foreground)};--x:${c.x/640*100}%;--y:${c.y/720*100}%;--size:${size/640*100}%;--delay:${c.i*20}ms" aria-label="${esc(c.name)}，${c.count} 個問題" aria-pressed="false"><span>${esc(lineLabels[c.code]||c.name).replace(/\n/g,'<br>')}</span></button>`;}).join('');
 const stateKey='atlas-reading-v2';
-function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({selected,expanded,y:scrollY}));}catch{}}
+function remember(){try{sessionStorage.setItem(stateKey,JSON.stringify({selected,expanded,view,y:scrollY}));}catch{}}
 function render({announce=true}={}){
  const c=data.categories.find(c=>c.code===selected),problems=data.problems.filter(p=>p.categoryCode===selected),lead=problems.find(p=>p.id===featured[selected]);
  const remaining=problems.filter(p=>p!==lead),visible=expanded?remaining:remaining.slice(0,lead?3:4);
  document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.topic===selected)));
  document.querySelectorAll('[data-line]').forEach(n=>n.classList.toggle('selected',n.dataset.line===selected));
- $('#topic-select').value=selected;$('#detail-title').textContent=c.name;$('#topic-count').textContent=`${problems.length} 個問題`;$('#topic-intro').textContent=intros[selected]||'';
- function link(p,isLead=false){return `<a class="question ${isLead?'featured':''}" href="${siteBase}${p.detailUrl.replace(/^\//,'')}" aria-labelledby="title-${p.id}"><div class="question-kicker"><span>${esc(p.id)}</span>${isLead?'<small>精選閱讀</small>':''}${p.engineeringUrl?'<small>含工程深讀</small>':''}</div><div class="question-copy"><h3 id="title-${p.id}">${esc(p.title)}</h3><p>${esc(p.summary||'')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`;}
- $('#question-list').innerHTML=(lead?link(lead,true):'')+visible.map(p=>link(p)).join('');
- const more=remaining.length-visible.length;$('#browse').hidden=remaining.length<=(lead?3:4);$('#browse').setAttribute('aria-expanded',String(expanded));$('#browse').textContent=expanded?'收起其餘問題 ↑':`展開其餘 ${more} 個問題 ↓`;
+ $('#topic-select').value=selected;$('#detail-title').textContent=c.name;
+ document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
+ $('.reading-panel').classList.toggle('governance-view',view==='governance');
+ $('.boundary').hidden=view==='governance';
+ if(view==='governance'){
+  const summary=data.governance?.[selected];
+  $('#topic-count').textContent='治理導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
+  $('#question-list').innerHTML=summary?`<div class="governance-overview"><h3>${esc(summary.title)}</h3>${summary.introductionHtml}</div><div class="governance-sections">${summary.sections.map(section=>`<section><h3>${esc(section.title)}</h3>${section.html}</section>`).join('')}</div><aside class="governance-evidence" aria-label="現有證據"><h3>現有證據</h3>${summary.evidenceHtml}</aside>`:`<div class="governance-overview"><h3>${esc(c.name)}的治理導讀尚未整理</h3><p>此分類的治理摘要尚未提供。你可以選擇其他主題，或切回問題探索。</p><button type="button" class="browse" data-return-problems>回到 Solving Problems →</button></div>`;
+ }else{
+  $('#topic-count').textContent=`${problems.length} 個問題`;$('#topic-intro').hidden=false;$('#topic-intro').textContent=intros[selected]||'';
+  function link(p,isLead=false){return `<a class="question ${isLead?'featured':''}" href="${siteBase}${p.detailUrl.replace(/^\//,'')}" aria-labelledby="title-${p.id}"><div class="question-kicker"><span>${esc(p.id)}</span>${isLead?'<small>精選閱讀</small>':''}${p.engineeringUrl?'<small>含工程深讀</small>':''}</div><div class="question-copy"><h3 id="title-${p.id}">${esc(p.title)}</h3><p>${esc(p.summary||'')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`;}
+  $('#question-list').innerHTML=(lead?link(lead,true):'')+visible.map(p=>link(p)).join('');
+  const more=remaining.length-visible.length;$('#browse').hidden=remaining.length<=(lead?3:4);$('#browse').setAttribute('aria-expanded',String(expanded));$('#browse').textContent=expanded?'收起其餘問題 ↑':`展開其餘 ${more} 個問題 ↓`;
+ }
  $('.reading-panel').classList.remove('changing');void $('.reading-panel').offsetWidth;$('.reading-panel').classList.add('changing');
- const u=new URL(location);u.searchParams.set('topic',selected);if(expanded)u.searchParams.set('all','1');else u.searchParams.delete('all');history.replaceState(null,'',u);
+ const u=new URL(location);u.searchParams.set('topic',selected);if(view==='governance')u.searchParams.set('view','governance');else u.searchParams.delete('view');if(expanded&&view==='problems')u.searchParams.set('all','1');else u.searchParams.delete('all');history.replaceState(null,'',u);
  remember();
 }
+function changeView(next){if(next===view)return;view=next;render();}
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
+$('#question-list').addEventListener('click',event=>{if(event.target.closest('[data-return-problems]'))changeView('problems');});
 function choose(code){if(code===selected)return;selected=code;expanded=false;render();}
 $('#nodes').addEventListener('click',e=>{const n=e.target.closest('.node');if(n)choose(n.dataset.topic);});
 $('#topic-select').onchange=e=>choose(e.target.value);
@@ -119,5 +133,5 @@ reduced.addEventListener('change',motion);addEventListener('visibilitychange',mo
 const pauseButton=$('#motion-toggle');
 pauseButton.onclick=()=>{paused=!paused;pauseButton.textContent=paused?'開啟動態':'暫停動態';pauseButton.setAttribute('aria-pressed',String(paused));motion();};
 let restoreY=null;
-if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||location.hash==='#library')try{const s=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(s&&data.categories.some(c=>c.code===s.selected)){selected=s.selected;expanded=s.expanded;restoreY=s.y;}}catch{}
+if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||location.hash==='#library')try{const s=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(s&&data.categories.some(c=>c.code===s.selected)){selected=s.selected;expanded=s.expanded;view=s.view==='governance'?'governance':'problems';restoreY=s.y;}}catch{}
 render();motion();if(restoreY!==null)requestAnimationFrame(()=>scrollTo(0,restoreY));addEventListener('pagehide',remember);

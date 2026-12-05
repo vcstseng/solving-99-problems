@@ -2,4 +2,4 @@
 permalink: /assets/atlas-data.json
 eleventyExcludeFromCollections: true
 ---
-{{ problemCatalogue | atlasData | safe }}
+{{ problemCatalogue | atlasData(governanceSummaries) | safe }}

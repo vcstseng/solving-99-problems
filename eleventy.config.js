@@ -1,3 +1,4 @@
+import { syncGovernance } from "./scripts/sync-governance.mjs";
 import { readingLabel, readingHeadings, readingFields } from "./src/_lib/reading-presentation.js";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { syncL2 } from "./scripts/sync-l2.mjs";
@@ -9,7 +10,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("readingLabel", readingLabel);
   eleventyConfig.addFilter("readingHeadings", readingHeadings);
   eleventyConfig.addFilter("readingFields", readingFields);
-  eleventyConfig.addFilter("atlasData", catalogue => JSON.stringify({categories:catalogue.categories,problems:catalogue.problems.map(({id,title,summary,domain,categoryCode,detailUrl,engineeringUrl})=>({id,title,summary,domain,categoryCode,detailUrl,engineeringUrl}))}).replace(/</g, "\\u003c"));
+  eleventyConfig.addFilter("atlasData", (catalogue,governance={}) => JSON.stringify({governance,categories:catalogue.categories,problems:catalogue.problems.map(({id,title,summary,domain,categoryCode,detailUrl,engineeringUrl})=>({id,title,summary,domain,categoryCode,detailUrl,engineeringUrl}))}).replace(/</g, "\\u003c"));
   eleventyConfig.addFilter("take", (items, count) => items.slice(0, count));
   eleventyConfig.addFilter("discoveryData", catalogue => JSON.stringify({categories: catalogue.categories, problems: catalogue.problems.map(({id,title,summary,domain,detailUrl}) => ({id,title,summary,domain,detailUrl}))}).replace(/</g, '\\u003c'));
   eleventyConfig.addPassthroughCopy({ "public/assets": "assets" });
@@ -22,6 +23,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("./src/content/l2/");
   eleventyConfig.addWatchTarget("./src/content/l3/");
   eleventyConfig.addWatchTarget("./src/content/framework/");
+  eleventyConfig.addWatchTarget("./src/content/governance/");
+  const governanceSource = process.env.GOVERNANCE_SOURCE_DIR || (fs.existsSync("governance-source.local") ? fs.readFileSync("governance-source.local","utf8").trim() : "");
+  if (governanceSource) {
+    eleventyConfig.addWatchTarget(governanceSource);
+    eleventyConfig.on("eleventy.before", () => syncGovernance(governanceSource));
+  }
   // Optional local authoring source; portable builds use the repository copies.
   const localSource = process.env.L2_SOURCE_DIR || (fs.existsSync("l2-source.local") ? fs.readFileSync("l2-source.local", "utf8").trim() : "");
   if (localSource) {

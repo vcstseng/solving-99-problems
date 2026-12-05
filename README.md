@@ -103,3 +103,7 @@ npm run build -- --pathprefix=/solving-99-problems/
 ```
 
 HTML Base plugin 調整資源與內部頁面 URL；頁內目錄使用 hash。`node_modules/`、`_site/`、環境檔、常見金鑰與本機設定已排除版本控制。
+
+## 分類治理導讀
+
+首頁的 Solving Problems／Governing AI 切換保留分類選取，目前 17 個正式分類都有治理摘要，不建立治理詳細頁或空連結。摘要副本位於 `src/content/governance/`，由同一題庫 JSON 帶入右側 Panel。設定忽略追蹤的 `governance-source.local` 或 `GOVERNANCE_SOURCE_DIR` 後，建置會從指定來源同步已登錄的 Markdown；可攜式建置使用專案內副本，不依賴本機路徑。來源的「編輯依據」只供追溯，不作為網站文案。

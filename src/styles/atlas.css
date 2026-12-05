@@ -3,6 +3,17 @@
 .map-caption{display:flex;align-items:center;justify-content:space-between;gap:15px}.map-caption #motion-toggle{font-size:11px;color:var(--muted);padding:8px 0;min-height:36px;white-space:nowrap}.map-caption #motion-toggle:hover{color:var(--teal);text-decoration:underline}@media(max-width:700px){.map-caption{display:none}.mobile-open .map-caption{display:flex}.mobile-open .map-note{margin-bottom:0}}
 
 /* Visual refinement only: retain the map, content, navigation and interaction model. */
+.direction-button{padding:0 0 3px;text-align:left;color:inherit;font:inherit;border-bottom:2px solid transparent;line-height:1.5}
+.direction-button[aria-pressed=true]{border-bottom-color:var(--teal)}
+.direction-button:hover{color:var(--ink)}
+.governance-overview{margin-top:25px;padding-top:23px;border-top:2px solid var(--teal)}
+.governance-overview h3{font-size:clamp(24px,2.2vw,32px);font-weight:600;line-height:1.55;text-wrap:pretty;margin-bottom:15px}
+.governance-overview p,.governance-sections p{font:1rem/1.85 var(--serif);color:#4e4b45}
+.governance-sections>section{padding-block:20px;border-bottom:1px solid var(--rule)}
+.governance-sections h3{font:600 1.125rem/1.65 var(--serif);margin-bottom:9px}
+.governance-evidence{margin-top:22px;border-left:2px solid var(--teal);padding-left:16px}
+.governance-evidence h3{font:600 .8125rem/1.7 var(--sans);margin-bottom:7px}
+.governance-evidence p{font:.875rem/1.85 var(--sans);color:var(--muted)}
 :root{--muted:#59564f}
 .wordmark{font-weight:600}
 .identity-band{padding-block:23px 21px}
