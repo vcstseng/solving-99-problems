@@ -4,7 +4,11 @@ const topic=document.querySelector('[data-topic-code]')?.dataset.topicCode;
 const candidate=new URL(location).searchParams.get('returnTo');
 if(topic||candidate){
   const target=atlasReturn(candidate,base,topic||'CS');
-  document.querySelectorAll('[data-atlas-return]').forEach(a=>a.setAttribute('href',target));
+  const hasContext=candidate&&target!==atlasReturn(null,base,topic||'CS');
+  document.querySelectorAll('[data-atlas-return]').forEach(a=>{
+    a.setAttribute('href',target);
+    if(hasContext)a.textContent='返回剛才的探索';
+  });
   document.querySelectorAll('[data-preserve-context]').forEach(a=>{
     const url=new URL(a.href);url.searchParams.set('returnTo',target);a.href=url.href;
   });

@@ -23,3 +23,8 @@ test('foreign URLs and non-atlas paths cannot become return destinations',()=>{
   const result=atlasReturn('/solving-99-problems/?topic=CS&view=invalid&redirect=elsewhere#unknown','/solving-99-problems/','O');
   assert.equal(result,'/solving-99-problems/?topic=CS#library');
 });
+test('a cross-category search returns to its origin while direct entries keep their own category',()=>{
+  const fromSearch=atlasReturn('/solving-99-problems/?topic=CS&q=O02#problem-index','/solving-99-problems/','O');
+  assert.equal(fromSearch,'/solving-99-problems/?topic=CS&q=O02#problem-index');
+  assert.equal(atlasReturn(null,'/solving-99-problems/','O'),'/solving-99-problems/?topic=O#library');
+});

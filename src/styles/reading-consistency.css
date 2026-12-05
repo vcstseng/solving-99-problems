@@ -7,7 +7,7 @@
 .case-info { width:100%; }
 .case-info > summary { display:none; cursor:pointer; min-height:44px; padding-block:10px; font:.875rem/1.6 var(--sans); }
 .case-info > summary small { display:block; color:var(--muted); font-size:.75rem; }
-.table-scroll[data-overflow="true"]::after { content:'← 左右滑動查看完整表格 →'; display:block; position:sticky; left:0; width:fit-content; padding-top:9px; font:.75rem/1.6 var(--sans); color:var(--muted); }
+.table-scroll[data-overflow="true"]::before { content:'← 左右滑動查看完整表格 →'; display:block; position:sticky; left:0; width:fit-content; padding-bottom:9px; font:.75rem/1.6 var(--sans); color:var(--muted); }
 .detail-page .case-section { margin-bottom:64px; }
 .detail-page .section-prose p { margin-bottom:24px; }
 .detail-page .section-prose :is(ul,ol) { margin-block:16px 30px; }

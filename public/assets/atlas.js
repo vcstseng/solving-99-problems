@@ -9,7 +9,7 @@ try {
 } catch {
  document.querySelector('#atlas-load-status').hidden=false;
  document.querySelector('#atlas-retry').addEventListener('click',()=>location.reload());
- document.querySelectorAll('.direction-button,#topic-select,#map-toggle,#motion-toggle').forEach(button=>button.disabled=true);
+ document.querySelectorAll('.direction-button,#reading-view,#topic-select,#map-toggle,#motion-toggle').forEach(button=>button.disabled=true);
  return;
 }
 const $ = selector => document.querySelector(selector);
@@ -54,6 +54,7 @@ function render(){
  document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.topic===selected)));
  document.querySelectorAll('[data-line]').forEach(n=>n.classList.toggle('selected',n.dataset.line===selected));
  $('#topic-select').value=selected;$('#detail-title').textContent=c.name;
+ $('#reading-view').value=view;
  document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
  $('.reading-panel').classList.toggle('governance-view',view==='governance');
  $('.reading-panel').classList.toggle('implementation-view',view==='implementation');
@@ -84,6 +85,11 @@ function render(){
 }
 function changeView(next){if(!validViews.has(next)||next===view)return;view=next;render();}
 document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>changeView(button.dataset.view)));
+$('#reading-view').addEventListener('change',event=>{
+ changeView(event.target.value);
+ $('#reading').scrollIntoView({block:'start',behavior:'instant'});
+ $('#reading-view').focus({preventScroll:true});
+});
 $('#question-list').addEventListener('click',event=>{if(event.target.closest('[data-return-problems]'))changeView('problems');});
 function choose(code){if(code===selected)return;selected=code;expanded=false;render();}
 $('#nodes').addEventListener('click',e=>{const n=e.target.closest('.node');if(n)choose(n.dataset.topic);});
@@ -99,12 +105,14 @@ $('#nodes').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowU
 $('#map-toggle').onclick=()=>{const open=$('#map-toggle').getAttribute('aria-expanded')!=='true';$('#map-toggle').setAttribute('aria-expanded',String(open));$('#map-toggle').textContent=open?'收起版圖 −':'查看版圖 ＋';$('.map-panel').classList.toggle('mobile-open',open);};
 // Organic drift around stable home positions, with damped springs and a travelling wave.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const small=matchMedia('(max-width:700px)');
+const small=matchMedia('(max-width:900px)');
 const mapElement=$('.map');
 const curves=points.map(p=>document.querySelector(`[data-line="${p.code}"]`));
 const nodes=points.map(p=>document.querySelector(`.node[data-topic="${p.code}"]`));
 const bodies=points.map(p=>({x:p.x,y:p.y,vx:0,vy:0,r:(p.name.length<=2?65:p.name.length<=3?75:88)/2+5}));
 let frame=null,last=0,elapsed=0,paused=false;
+try{paused=localStorage.getItem('atlas-motion-paused')==='1';}catch{}
+let mapVisible=true;
 // Catmull–Rom to cubic Bézier: smooth tangents across the whole flexible strand.
 function strandPath(samples){
  let result=`M${samples[0].x} ${samples[0].y}`;
@@ -158,10 +166,13 @@ function draw(dt=0){
  });
 }
 function tick(time){if(!last)last=time;const dt=Math.min(time-last,40);last=time;elapsed+=dt;draw(dt);frame=requestAnimationFrame(tick);}
-function motion(){if(frame)cancelAnimationFrame(frame);frame=null;last=0;draw();const visible=!document.hidden&&(!small.matches||$('.map-panel').classList.contains('mobile-open'));if(!reduced.matches&&!paused&&visible)frame=requestAnimationFrame(tick);}
+function motion(){if(frame)cancelAnimationFrame(frame);frame=null;last=0;draw();const visible=!document.hidden&&mapVisible&&(!small.matches||$('.map-panel').classList.contains('mobile-open'));if(!reduced.matches&&!paused&&visible)frame=requestAnimationFrame(tick);}
+if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(entries=>{mapVisible=entries[0].isIntersecting;motion();}).observe(mapElement);
 reduced.addEventListener('change',motion);addEventListener('visibilitychange',motion);addEventListener('resize',motion);$('#map-toggle').addEventListener('click',motion);
 const pauseButton=$('#motion-toggle');
-pauseButton.onclick=()=>{paused=!paused;pauseButton.textContent=paused?'開啟動態':'暫停動態';pauseButton.setAttribute('aria-pressed',String(paused));motion();};
+function syncPauseButton(){pauseButton.textContent=paused?'開啟動態':'暫停動態';pauseButton.setAttribute('aria-pressed',String(paused));}
+pauseButton.onclick=()=>{paused=!paused;try{localStorage.setItem('atlas-motion-paused',paused?'1':'0');}catch{}syncPauseButton();motion();};
+syncPauseButton();
 let restoreY=null;
 if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'||['#library','#problem-index'].includes(location.hash))try{const saved=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(saved&&saved.selected===selected&&saved.view===view)restoreY=saved.y;}catch{}
 render();motion();if(restoreY!==null)requestAnimationFrame(()=>scrollTo(0,restoreY));addEventListener('pagehide',remember);

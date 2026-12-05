@@ -14,6 +14,9 @@ for(const entry of cases()){
   const html=fs.readFileSync(`_site${entry.url}index.html`,'utf8');
   assert.ok(html.includes(`data-topic-code="${entry.website.code}"`),entry.id);
   assert.ok(html.includes(`?topic=${entry.website.code}#library`),entry.id+' explicit category fallback');
+  const categoryLink=html.match(/<a data-category-return(?:="")? href="([^"]+)"/);
+  assert.ok(categoryLink,entry.id+' category breadcrumb');
+  assert.ok(categoryLink[1].includes(`?topic=${entry.website.code}#library`),entry.id+' breadcrumb keeps the article category');
   assert.ok(!html.includes('#featured'),entry.id);
   assert.ok(html.includes('class="brand-name"'),entry.id+' shared header');
   assert.ok(html.includes('site-header.css'),entry.id);
