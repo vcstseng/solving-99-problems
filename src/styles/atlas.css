@@ -94,6 +94,12 @@
 
 /* Keep compact tablets readable; the map remains available on demand. */
 .reading-tools{display:none}
+.project-intro{max-width:62em;margin-top:10px;font:1rem/1.85 var(--sans);color:#514e48}
+.guide-entry{margin-top:18px;padding-block:12px 2px;border-top:1px solid var(--rule)}
+.guide-entry>span{display:block;font:600 .75rem/1.7 var(--sans);color:var(--muted);margin-bottom:3px}
+.guide-entry a{display:block;padding-block:8px;min-height:44px;font:500 1rem/1.75 var(--serif);color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.guide-entry a:hover{color:var(--ink)}
+@media(max-width:900px){.project-intro{font-size:14px;line-height:1.85;margin-top:10px}.guide-entry a{font-size:16px}}
 .problem-index{margin-top:0;border-top:0}
 .index-tools{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule)}
 .index-return{padding-block:12px 20px}

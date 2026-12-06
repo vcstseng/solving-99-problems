@@ -48,6 +48,11 @@ function decorateReadingLinks(){
  }
 }
 addEventListener('atlas-contextchange',()=>{remember();decorateReadingLinks();});
+function guideEntry(summary){
+ const first=summary.readingLinks?.[0];
+ if(!first)return '';
+ return `<div class="guide-entry"><span>從案例開始</span><a href="${siteBase}${first.url.replace(/^\//,'')}">${esc(first.label)} <span aria-hidden="true">↗</span></a></div>`;
+}
 function render(){
  const c=data.categories.find(c=>c.code===selected),problems=data.problems.filter(p=>p.categoryCode===selected),lead=problems.find(p=>p.id===featured[selected]);
  const remaining=problems.filter(p=>p!==lead),visible=expanded?remaining:remaining.slice(0,lead?3:4);
@@ -64,20 +69,23 @@ function render(){
   $('#topic-count').textContent='治理導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
   $('#question-list').innerHTML=summary?`<div class="governance-overview"><h3>${esc(summary.title)}</h3>${summary.introductionHtml}</div><div class="governance-sections">${summary.sections.map(section=>`<section><h3>${esc(section.title)}</h3>${section.html}</section>`).join('')}</div><aside class="governance-evidence" aria-label="現有證據"><h3>現有證據</h3>${summary.evidenceHtml}</aside>`:`<div class="governance-overview"><h3>${esc(c.name)}的治理導讀尚未整理</h3><p>此分類的治理摘要尚未提供。你可以選擇其他主題，或切回問題探索。</p><button type="button" class="browse" data-return-problems>回到 Solving Problems →</button></div>`;
   if(summary){
-   const related=[...problems.filter(p=>p.engineeringUrl),...problems.filter(p=>!p.engineeringUrl)].slice(0,2);
-   $('#question-list').insertAdjacentHTML('beforeend',`<section class="implementation-reading"><h3>延伸閱讀</h3><ul>${related.map(p=>`<li><a href="${siteBase}${p.detailUrl.replace(/^\//,'')}">${esc(p.id)}｜${esc(p.title)}</a></li>`).join('')}</ul><p><a href="${siteBase}ai-managing-ai/">AI 元治理框架 →</a></p></section>`);
+   $('#question-list').insertAdjacentHTML('beforeend',`<section class="implementation-reading"><h3>延伸閱讀</h3>${summary.readingHtml}<p><a href="${siteBase}ai-managing-ai/">AI 元治理框架 →</a></p></section>`);
   }
  }else if(view==='implementation'){
   const summary=data.implementation?.[selected];
   $('#topic-count').textContent='實作導讀';$('#topic-intro').textContent='';$('#topic-intro').hidden=true;$('#browse').hidden=true;
   $('#question-list').innerHTML=summary?`<div class="governance-overview"><h3>${esc(summary.title)}</h3>${summary.introductionHtml}</div><div class="governance-sections">${summary.sections.map(section=>`<section><h3>${esc(section.title)}</h3>${section.html}</section>`).join('')}</div><aside class="governance-evidence" aria-label="實作與驗證現況"><h3>實作與驗證現況</h3>${summary.evidenceHtml}</aside>${summary.readingHtml?`<section class="implementation-reading"><h3>延伸閱讀</h3>${summary.readingHtml}</section>`:''}`:`<div class="governance-overview"><h3>${esc(c.name)}的實作導讀尚未提供</h3><p>此分類內容將依對應的流程、設計與實作證據補充。你可以選擇其他主題，或切回問題探索。</p><button type="button" class="browse" data-return-problems>回到 Solving Problems →</button></div>`;
-  // Markdown retains portable site paths; apply the same deployment base as L2 cards.
-  $('#question-list').querySelectorAll('a[href^="/problems/"]').forEach(a=>a.setAttribute('href',siteBase+a.getAttribute('href').replace(/^\//,'')));
  }else{
   $('#topic-count').textContent=`${problems.length} 個問題 · 解題探索`;$('#topic-intro').hidden=false;$('#topic-intro').textContent=intros[selected]||'';
   function link(p,isLead=false){return `<a class="question ${isLead?'featured':''}" href="${siteBase}${p.detailUrl.replace(/^\//,'')}" aria-labelledby="title-${p.id}"><div class="question-kicker"><span>${esc(p.id)}</span>${isLead?'<small>精選閱讀</small>':''}${p.engineeringUrl?'<small>含工程深讀</small>':''}</div><div class="question-copy"><h3 id="title-${p.id}">${esc(p.title)}</h3><p>${esc(p.summary||'')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`;}
   $('#question-list').innerHTML=(lead?link(lead,true):'')+visible.map(p=>link(p)).join('');
   const more=remaining.length-visible.length;$('#browse').hidden=remaining.length<=(lead?3:4);$('#browse').setAttribute('aria-expanded',String(expanded));$('#browse').textContent=expanded?'收起其餘問題 ↑':`展開其餘 ${more} 個問題 ↓`;
+ }
+ if(view!=='problems'){
+  const summary=view==='governance'?data.governance?.[selected]:data.implementation?.[selected];
+  if(summary)$('#question-list .governance-overview').insertAdjacentHTML('beforeend',guideEntry(summary));
+  // Markdown keeps portable site paths; use the deployment base for both guides.
+  $('#question-list').querySelectorAll('a[href^="/problems/"]').forEach(a=>a.setAttribute('href',siteBase+a.getAttribute('href').replace(/^\//,'')));
  }
  $('.reading-panel').classList.remove('changing');void $('.reading-panel').offsetWidth;$('.reading-panel').classList.add('changing');
  const u=new URL(location);u.searchParams.set('topic',selected);if(view!=='problems')u.searchParams.set('view',view);else u.searchParams.delete('view');if(expanded&&view==='problems')u.searchParams.set('all','1');else u.searchParams.delete('all');history.replaceState(null,'',u);

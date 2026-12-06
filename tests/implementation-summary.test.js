@@ -57,3 +57,8 @@ test('implementation reflects Markdown updates, rejects incomplete sections and 
   assert.ok(!data.sections[0].html.includes('<script>'));
   assert.ok(data.sections[0].html.includes('&lt;script&gt;'));
 });
+
+test('unknown or duplicate implementation headings cannot silently disappear',()=>{
+  assert.throws(()=>parseImplementationSummary(source+'\n## 風險補充\n\n新的限制。'),/Unsupported implementation section: 風險補充/);
+  assert.throws(()=>parseImplementationSummary(source+'\n## 實作與驗證現況\n\n另一段。'),/Duplicate implementation section/);
+});
