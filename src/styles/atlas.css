@@ -99,6 +99,10 @@
 .guide-entry>span{display:block;font:600 .75rem/1.7 var(--sans);color:var(--muted);margin-bottom:3px}
 .guide-entry a{display:block;padding-block:8px;min-height:44px;font:500 1rem/1.75 var(--serif);color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .guide-entry a:hover{color:var(--ink)}
+.guide-chapters{margin-top:8px}
+.guide-chapters>span{font:.75rem/1.7 var(--sans);color:var(--muted)}
+.guide-chapters ul{list-style:none;padding:0;margin:0}
+.guide-chapters a{font-size:.9375rem;font-weight:400;text-decoration-thickness:1px}
 @media(max-width:900px){.project-intro{font-size:14px;line-height:1.85;margin-top:10px}.guide-entry a{font-size:16px}}
 .problem-index{margin-top:0;border-top:0}
 .index-tools{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule)}

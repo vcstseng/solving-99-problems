@@ -27,5 +27,20 @@ export function validateGuideReading(summary, code, problems) {
     if (seen.has(problem.id)) throw new Error(`${code}: duplicate reading link ${problem.id}`);
     seen.add(problem.id);
   }
+  const chapters = new Set();
+  if (summary.chapterHtml && !summary.chapterLinks?.length) throw new Error(`${code}: chapter guide requires an explicit L2 chapter link`);
+  for (const link of summary.chapterLinks || []) {
+    const [path, hash, extra] = link.url.split('#');
+    const problem = problems.find(problem => problem.detailUrl === path);
+    if (!problem || problem.categoryCode !== code || !seen.has(problem.id) || !hash || extra !== undefined) {
+      throw new Error(`${code}: chapter link must target an authored reading case: ${link.url}`);
+    }
+    const heading = problem.readingHeadings.find(heading => heading.id === hash);
+    if (!heading) throw new Error(`${code}: chapter anchor does not exist: ${link.url}`);
+    const title = heading.title.replace(/^\d+\s*[｜|.、:：]\s*/u,'');
+    if (link.label !== `${problem.id}｜${title}`) throw new Error(`${code}: chapter title differs from current L2: ${link.url}`);
+    if (chapters.has(link.url)) throw new Error(`${code}: duplicate chapter link: ${link.url}`);
+    chapters.add(link.url);
+  }
   return summary;
 }

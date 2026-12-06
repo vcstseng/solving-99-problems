@@ -51,7 +51,8 @@ addEventListener('atlas-contextchange',()=>{remember();decorateReadingLinks();})
 function guideEntry(summary){
  const first=summary.readingLinks?.[0];
  if(!first)return '';
- return `<div class="guide-entry"><span>從案例開始</span><a href="${siteBase}${first.url.replace(/^\//,'')}">${esc(first.label)} <span aria-hidden="true">↗</span></a></div>`;
+ const chapters=summary.chapterLinks||[];
+ return `<div class="guide-entry"><span>閱讀完整案例</span><a href="${siteBase}${first.url.replace(/^\//,'')}">${esc(first.label)} <span aria-hidden="true">↗</span></a>${chapters.length?`<nav class="guide-chapters" aria-label="相關章節"><span>直接閱讀相關章節</span>${summary.chapterHtml}</nav>`:''}</div>`;
 }
 function render(){
  const c=data.categories.find(c=>c.code===selected),problems=data.problems.filter(p=>p.categoryCode===selected),lead=problems.find(p=>p.id===featured[selected]);

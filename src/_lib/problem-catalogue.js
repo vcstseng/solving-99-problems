@@ -39,6 +39,8 @@ export function createProblemCatalogue(documents, { categories, metadata, engine
       humanAcceptance: document.humanAcceptance,
       acceptanceText: document.acceptanceText,
       overviewHtml: document.sections.find(section => section.key === 'overview')?.html || '',
+      // Derived from L2 only, for validating editorial deep links at build time.
+      readingHeadings: document.sections.flatMap(section => [{id:section.id,title:section.title}, ...section.headings.map(({id,title})=>({id,title}))]),
       // An editorial preview is optional; never truncate or generate one from L2.
       preview: editorial?.preview || null,
       // Mentioning a method in Markdown is not evidence that it was implemented.
